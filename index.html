@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuziy — Consultoria de Marca & Posicionamento</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#15140F">
+<link rel="canonical" href="https://fuziy.com.br/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Gabriel Fuziy">
+<meta name="description" content="Consultoria de marca para founders e negócios com ambição que se recusam a ser mais um — escolhidos pela profundidade, não pelo preço. Repertório, não credencial.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fuziy.com.br/">
+<meta property="og:title" content="Fuziy — Consultoria de Marca & Posicionamento">
+<meta property="og:description" content="Você é melhor do que a sua marca deixa parecer. Posicionamento e marca para quem se recusa a ser mais um — escolhido pela profundidade, não pelo preço.">
+<meta property="og:image" content="https://fuziy.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fuziy — Consultoria de Marca & Posicionamento">
+<meta property="og:site_name" content="Fuziy">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fuziy — Consultoria de Marca & Posicionamento">
+<meta name="twitter:description" content="Você é melhor do que a sua marca deixa parecer.">
+<meta name="twitter:image" content="https://fuziy.com.br/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E8;--paper-2:#EAE5DA;--ink:#15140F;--ink-60:#5E5A50;
+    --yellow:#4A4438;--acc:#4A4438;--acc2:#CFC3AD;--red:#B23A2B;--line:rgba(21,20,15,.16);--line-w:rgba(243,240,232,.18);
+    --m:clamp(20px,4vw,64px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'Sora',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body.lock{overflow:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .cap{font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-60)}
+  .page{padding:0 var(--m)}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,28px)}
+  @media(hover:hover) and (pointer:fine){body{cursor:auto}}
+
+  #ld{position:fixed;inset:0;z-index:10001;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+  body.loaded #ld{transform:translateY(-101%)}
+  #ld .lw{font-weight:700;font-size:30px;letter-spacing:-.04em;display:flex;align-items:flex-end;opacity:0;animation:lf .6s ease .1s forwards}
+  #ld .lw i{width:8px;height:8px;background:var(--yellow);border-radius:50%;margin-left:3px;margin-bottom:5px;font-style:normal;box-shadow:0 0 0 1px rgba(21,20,15,.25)}
+  #ld .lb{width:160px;height:1px;background:var(--line);position:relative;overflow:hidden}
+  #ld .lb::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:lbar 1.05s cubic-bezier(.5,0,.2,1) .15s forwards}
+  @keyframes lf{to{opacity:1}}@keyframes lbar{to{transform:scaleX(1)}}
+
+  #prog{position:fixed;top:0;left:0;height:2px;background:var(--yellow);width:0;z-index:300}
+
+  #cur{position:fixed;top:0;left:0;z-index:10000;pointer-events:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,opacity .3s;display:flex;align-items:center;justify-content:center}
+  #cur.lg{width:78px;height:78px;background:rgba(178,58,43,.12);border:1px solid var(--red)}
+  #cur .cl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);opacity:0;transition:opacity .3s;white-space:nowrap;text-align:center}
+  #cur.lg .cl{opacity:1}
+  @media(hover:none),(pointer:coarse){#cur{display:none!important}}
+  #cur{display:none!important}
+
+  .reveal{display:block;overflow:hidden;padding-bottom:.02em}
+  .reveal>*{display:block;transform:translateY(115%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+  body.go .reveal>*{transform:none}
+  .fade{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+  .fade.in{opacity:1;transform:none}
+
+  header.mast{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(243,240,232,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .mast-in{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 var(--m)}
+  .brand{font-weight:700;font-size:19px;letter-spacing:-.04em;display:flex;align-items:flex-end}
+  .brand i{width:6px;height:6px;background:var(--yellow);border-radius:50%;margin-left:2px;margin-bottom:4px;box-shadow:0 0 0 1px rgba(21,20,15,.25);font-style:normal}
+  .mast-nav{display:flex;gap:30px}
+  .mast-nav a{font-size:12px;letter-spacing:.04em;color:var(--ink-60);transition:color .25s}
+  .mast-nav a:hover{color:var(--ink)}
+  @media(max-width:720px){.mast-nav a:not(.k){display:none}}
+
+  .hero{padding-top:clamp(116px,18vh,200px);padding-bottom:clamp(40px,8vh,90px)}
+  .hero-meta{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:10px;margin-bottom:clamp(40px,9vh,96px);gap:10px}
+  .hero-meta .cell{flex:1}.hero-meta .cell+.cell{text-align:center}.hero-meta .cell:last-child{text-align:right}
+  h1.lead{font-weight:680;letter-spacing:-.05em;line-height:.9;font-size:clamp(42px,13.4vw,206px)}
+  h1.lead .o{-webkit-text-stroke:1.4px var(--ink);color:transparent}
+  h1.lead .swap{position:relative;transition:color .4s}
+  h1.lead .swap .a,h1.lead .swap .b{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);display:inline-block;white-space:nowrap}
+  h1.lead .swap .b{position:absolute;left:0;top:0;opacity:0;transform:translateY(.12em)}
+  h1.lead .swap .b::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.1em;height:.4em;background:var(--yellow);z-index:-1}
+  h1.lead .swap:hover .a{opacity:0;transform:translateY(-.12em)}
+  h1.lead .swap:hover .b{opacity:1;transform:none}
+  .hero-foot{margin-top:clamp(36px,7vh,72px)}
+  .hero-foot .deck{grid-column:1/7;font-size:clamp(16px,1.5vw,20px);font-weight:300;line-height:1.55}
+  .hero-foot .deck b{font-weight:600}
+  .hero-foot .side{grid-column:9/13;align-self:end}.hero-foot .side .cap+.cap{margin-top:2px;color:var(--ink)}
+  .hero-foot .punch{font-size:clamp(20px,2.4vw,30px);font-weight:680;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px;color:var(--ink)}
+  .hero-foot .punch .y{background:var(--yellow);padding:0 .06em}
+  .herocta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;padding:14px 24px;border-radius:3px;transition:transform .25s,background .25s}
+  .herocta:hover{transform:translateY(-2px);background:#000}
+  .herocta-note{display:block;margin-top:14px;max-width:46ch;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.6;letter-spacing:.04em;color:var(--ink-60)}
+  @media(max-width:720px){.hero-foot .deck{grid-column:1/13}.hero-foot .side{grid-column:1/13;margin-top:24px}}
+
+  section{padding:clamp(64px,13vh,150px) 0;border-top:1px solid var(--line)}
+  .runhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(40px,8vh,88px)}
+  .runhead .idx{font-size:clamp(40px,8vw,120px);font-weight:300;letter-spacing:-.04em;line-height:.8}
+  .runhead .idx em{font-style:normal;color:var(--red)}
+  .runhead .t{text-align:right}.runhead .t .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;display:block;margin-top:6px}
+
+  .inv{background:var(--ink);color:var(--paper);border-top:none}
+  .inv .runhead .idx,.inv .runhead .t .k{color:var(--paper)}.inv .cap{color:rgba(243,240,232,.5)}.inv .runhead .idx em{color:var(--yellow)}
+  .mfst{grid-column:1/11;font-size:clamp(27px,5vw,72px);font-weight:600;letter-spacing:-.035em;line-height:1.06}
+  .mfst .y{color:var(--yellow)}.mfst .o{-webkit-text-stroke:1.2px rgba(243,240,232,.55);color:transparent}
+  .inv .mfoot{grid-column:1/13;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(40px,7vh,72px);border-top:1px solid var(--line-w);padding-top:16px}
+  .inv .mfoot .cap{color:rgba(243,240,232,.55)}
+  @media(max-width:720px){.mfst{grid-column:1/13}}
+
+  .prob .big{grid-column:1/8;font-size:clamp(22px,3.1vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .prob .big mark{background:var(--yellow);color:var(--ink);padding:0 .08em}
+  .prob .body{grid-column:9/13;font-size:15px;font-weight:300;line-height:1.75;color:var(--ink-60)}
+  .prob .body p+p{margin-top:14px}
+  @media(max-width:860px){.prob .big{grid-column:1/13}.prob .body{grid-column:1/13;margin-top:28px}}
+
+  .about{grid-column:1/13;display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,60px);align-items:start}
+  .portrait{aspect-ratio:4/5;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+  .portrait .cap{color:rgba(243,240,232,.6)}
+  .portrait .pl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,240,232,.4)}
+  .portrait .pq{font-size:clamp(26px,2.7vw,40px);font-weight:680;letter-spacing:-.03em;line-height:1.05;color:var(--paper)}
+  .portrait .pq .y{color:var(--yellow)}
+  .abtext .lead2{font-size:clamp(24px,3.4vw,44px);font-weight:680;letter-spacing:-.03em;line-height:1.1;margin-bottom:24px}
+  .abtext p{font-size:clamp(16px,1.5vw,19px);font-weight:300;line-height:1.7;max-width:58ch}
+  .abtext p+p{margin-top:14px}
+  .abtext .sig{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60);margin-top:30px;max-width:none}
+  @media(max-width:860px){.about{grid-template-columns:1fr;gap:24px}.portrait{max-width:260px;aspect-ratio:4/4}}
+  .ctasub{grid-column:1/9;font-size:clamp(15px,1.6vw,19px);font-weight:300;line-height:1.6;color:rgba(243,240,232,.82);margin-top:24px;max-width:52ch}
+
+  .steps{grid-column:1/13;border-top:1px solid var(--ink)}
+  .strow{display:grid;grid-template-columns:1fr 3fr 5fr;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,3.2vh,40px) 0;border-bottom:1px solid var(--line);transition:padding-left .4s cubic-bezier(.16,1,.3,1)}
+  .strow:hover{padding-left:14px}
+  .strow .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--red)}
+  .strow .h{font-size:clamp(28px,3.6vw,48px);font-weight:680;letter-spacing:-.03em}
+  .strow .h i{font-style:normal;display:inline-block;width:7px;height:7px;background:var(--yellow);border-radius:50%;margin-left:4px}
+  .strow .d{font-size:15px;font-weight:300;line-height:1.65;color:var(--ink-60);max-width:46ch}
+  @media(max-width:720px){.strow{grid-template-columns:1fr;gap:8px}}
+
+  .cat{grid-column:1/13;border-top:1px solid var(--ink)}
+  .crow{display:grid;grid-template-columns:.6fr 4fr 5fr 2fr;gap:clamp(12px,2vw,24px);align-items:baseline;padding:clamp(20px,2.6vh,32px) 0;border-bottom:1px solid var(--line);transition:.4s cubic-bezier(.16,1,.3,1)}
+  .crow:hover{padding-left:14px;background:var(--paper-2)}
+  .crow .rn{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-60)}
+  .crow .nm{font-size:clamp(19px,2vw,26px);font-weight:600;letter-spacing:-.02em}
+  .crow .ds{font-size:14px;font-weight:300;color:var(--ink-60);line-height:1.55}
+  .crow .pr{font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-align:right;white-space:nowrap}
+  .crow:hover .pr{color:var(--red)}
+  @media(max-width:760px){.crow{grid-template-columns:.5fr 1fr;gap:4px 14px}.crow .ds,.crow .pr{grid-column:2}.crow .pr{text-align:left;margin-top:6px}}
+
+  /* WORK */
+  .work{grid-column:1/13;border-top:1px solid var(--ink)}
+  .wrow{display:grid;grid-template-columns:clamp(76px,9vw,116px) .5fr 4.4fr 3.6fr 1fr .5fr;gap:clamp(12px,2vw,24px);align-items:center;padding:clamp(18px,2.6vh,32px) 0;border-bottom:1px solid var(--line);transition:padding-left .45s cubic-bezier(.16,1,.3,1),opacity .4s}
+  .work.hov .wrow:not(:hover){opacity:.35}
+  .wrow:hover{padding-left:16px}
+  .wrow .th{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1d1b15;border:1px solid var(--line);display:block;filter:grayscale(.12);transition:filter .35s}
+  .wrow:hover .th{filter:none}
+  .wrow .rn{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-60)}
+  .wrow .nm{font-size:clamp(24px,3.4vw,46px);font-weight:680;letter-spacing:-.03em}
+  .wrow .se{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60)}
+  .wrow .yr{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-60)}
+  .wrow .go{text-align:right;font-size:18px;color:var(--red);opacity:0;transform:translateX(-8px);transition:.35s}
+  .wrow:hover .go{opacity:1;transform:none}
+  @media(max-width:760px){.wrow{grid-template-columns:clamp(60px,20vw,86px) 1fr;gap:4px 12px}.wrow .th{grid-column:1;grid-row:1/5;align-self:start}.wrow .rn,.wrow .nm,.wrow .se,.wrow .yr{grid-column:2}.wrow .se{margin-top:4px}.wrow .go{display:none}}
+
+  /* FEATURED */
+  .feat{grid-column:1/13;display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(48px,8vh,96px)}
+  .feat .info .tg{color:var(--red);display:block;margin-bottom:18px}
+  .feat .info h3{font-size:clamp(32px,4.4vw,60px);font-weight:680;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
+  .feat .info p{font-size:clamp(15px,1.5vw,18px);font-weight:300;line-height:1.6;color:var(--ink);max-width:40ch;margin-bottom:20px}
+  .feat .info .open{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border-bottom:2px solid var(--yellow);padding-bottom:3px}
+  .feat .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .feat .gal img{width:100%;height:100%;object-fit:cover;display:block;background:#1d1b15}
+  .feat .gal .big{grid-column:1/3;aspect-ratio:16/10}
+  .feat .gal .sm{aspect-ratio:1/1}
+  @media(max-width:860px){.feat{grid-template-columns:1fr;gap:26px}}
+  .cgrid{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,26px)}
+  .ccard{display:block;position:relative}
+  .ccard .cv{position:relative;overflow:hidden;aspect-ratio:4/3;background:#1d1b15;border:1px solid var(--line)}
+  .ccard .cv img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.14);transition:transform .8s cubic-bezier(.16,1,.3,1),filter .5s}
+  .ccard:hover .cv img{transform:scale(1.045);filter:none}
+  .ccard .cv .open2{position:absolute;left:12px;bottom:12px;background:var(--yellow);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;opacity:0;transform:translateY(8px);transition:.4s cubic-bezier(.16,1,.3,1)}
+  .ccard:hover .cv .open2{opacity:1;transform:none}
+  .ccard .cm{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0 0}
+  .ccard .cm .cnm{font-size:clamp(18px,1.55vw,23px);font-weight:650;letter-spacing:-.025em;transition:color .3s}
+  .ccard:hover .cm .cnm{color:var(--red)}
+  .ccard .cm .cyr{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-60);flex:none}
+  .ccard .cse{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-60);margin-top:4px}
+  .ccard .cv.tc{display:flex;align-items:flex-end;padding:clamp(18px,1.8vw,26px);background:var(--ink)}
+  .ccard .cv.tc::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 100% 0%,rgba(233,245,12,.10),transparent 60%);pointer-events:none}
+  .ccard .cv.tc .tcl{font-size:clamp(19px,1.9vw,28px);font-weight:680;letter-spacing:-.03em;line-height:1.1;color:var(--paper)}
+  .ccard .cv.tc .tcl .y{background:var(--yellow);color:var(--ink);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .ccard:hover .cv.tc{background:#0f0e0a}
+  .ccard .cv.tc .open2{top:12px;bottom:auto;left:auto;right:12px}
+  @media(max-width:880px){.cgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.cgrid{grid-template-columns:1fr}}
+
+  .quo{grid-column:1/11}
+  .quo blockquote{font-size:clamp(24px,3.6vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.16;max-width:20ch}
+  .quo blockquote .y{background:var(--yellow);padding:0 .06em}
+  .quo .by{margin-top:clamp(28px,5vh,48px);display:flex;gap:30px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+  .quo .by .who{font-size:14px;font-weight:600}.quo .by .role,.quo .by .ph{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-60)}.quo .by .ph{color:var(--red)}
+
+  .oferta{background:var(--ink);color:var(--paper);border-top:none}
+  .oferta .oflabel{grid-column:1/13;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:clamp(20px,3vh,32px)}
+  .oferta h2{grid-column:1/12;font-size:clamp(30px,5.4vw,76px);font-weight:680;letter-spacing:-.04em;line-height:1;margin-bottom:22px}
+  .oferta h2 .y{color:var(--yellow)}
+  .oferta .lead{grid-column:1/9;font-size:clamp(15px,1.5vw,19px);font-weight:300;line-height:1.62;color:rgba(243,240,232,.84)}
+  .oferta .pill4{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,26px);margin:clamp(34px,5vh,56px) 0 clamp(28px,4vh,44px)}
+  .oferta .pill4 .pl{border-top:1px solid rgba(243,240,232,.25);padding-top:13px}
+  .oferta .pill4 .pl .n{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--yellow)}
+  .oferta .pill4 .pl p{font-size:clamp(13px,1.2vw,15px);font-weight:300;line-height:1.5;color:rgba(243,240,232,.8);margin-top:7px}
+  .oferta .ofbot{grid-column:1/13;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px}
+  .oferta .ofproof{font-size:15px;font-weight:600;border-bottom:2px solid rgba(243,240,232,.35);padding-bottom:4px;transition:.3s;cursor:pointer}
+  .oferta .ofproof:hover{color:var(--yellow);border-color:var(--yellow)}
+  .oferta .ofcta{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:13px 22px;border-radius:3px;transition:transform .25s}
+  .oferta .ofcta:hover{transform:translateY(-2px)}
+  .oferta .offoot{grid-column:1/13;margin-top:clamp(26px,4vh,40px);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:rgba(243,240,232,.5)}
+  @media(max-width:860px){.oferta .pill4{grid-template-columns:repeat(2,1fr)}.oferta .lead{grid-column:1/13}.oferta h2{grid-column:1/13}}
+  @media(max-width:520px){.oferta .pill4{grid-template-columns:1fr}.oferta .ofbot{flex-direction:column;align-items:flex-start}}
+  .raiox .rx{grid-column:1/13;max-width:780px}
+  .raiox .rx .cap{color:var(--red)}
+  .raiox .rx h3{font-size:clamp(26px,3.6vw,46px);font-weight:680;letter-spacing:-.03em;line-height:1.06;margin:14px 0 16px}
+  .raiox .rx h3 .y{background:var(--yellow);padding:0 .06em}
+  .raiox .rx p{font-size:clamp(15px,1.4vw,18px);font-weight:300;line-height:1.6;color:var(--ink);max-width:54ch;margin-bottom:26px}
+  .raiox .rxbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;padding:14px 24px;border:none;border-radius:3px;cursor:pointer;font-family:inherit;transition:transform .25s,background .25s}
+  .raiox .rxbtn:hover{transform:translateY(-2px);background:#000}
+  .cta{background:var(--ink);color:var(--paper);border-top:none}
+  .cta h2{grid-column:1/11;font-size:clamp(34px,8vw,128px);font-weight:680;letter-spacing:-.045em;line-height:.92}.cta h2 .y{color:var(--yellow)}
+  .cta .act{grid-column:1/13;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-top:clamp(40px,7vh,80px)}
+  .cta .btn{font-size:clamp(16px,1.6vw,20px);font-weight:600;border-bottom:2px solid var(--yellow);padding-bottom:4px;transition:.3s}.cta .btn:hover{color:var(--yellow)}
+  .cta .meta{text-align:right}.cta .meta .cap{color:rgba(243,240,232,.5)}
+
+  footer{background:var(--ink);color:var(--paper);padding:clamp(50px,8vh,90px) 0 40px;border-top:1px solid var(--line-w)}
+  .col-top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;border-bottom:1px solid var(--line-w);padding-bottom:32px}
+  .col-b{grid-column:1/5}.col-b .bm{font-weight:700;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:.9}.col-b .bm i{font-style:normal;color:var(--yellow)}
+  .col-c{grid-column:span 4}.col-c .cap{color:rgba(243,240,232,.5);margin-bottom:12px}
+  .col-c a,.col-c p{display:block;font-size:14px;color:rgba(243,240,232,.85);margin-bottom:6px}.col-c a:hover{color:var(--yellow)}
+  .col-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px}.col-bot .cap{color:rgba(243,240,232,.4)}
+  @media(max-width:760px){.col-b,.col-c{grid-column:1/13}}
+  @media(max-width:600px){
+    h1.lead{font-size:clamp(33px,11vw,66px);letter-spacing:-.04em}
+    .hero-meta{flex-wrap:wrap;gap:6px 18px}
+    .hero-meta .cell,.hero-meta .cell+.cell,.hero-meta .cell:last-child{flex:none;text-align:left}
+    .runhead{flex-direction:column;gap:8px}.runhead .t{text-align:left}
+    .cta .act{flex-direction:column;align-items:flex-start}.cta .meta{text-align:left}
+  }
+  @media(hover:none){.hd{display:none}}
+
+  /* ===== CASE STUDY OVERLAY ===== */
+  #lb{position:fixed;inset:0;z-index:9000;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .5s;overflow-y:auto}
+  #lb.on{opacity:1;pointer-events:auto}
+  #lb .lbnav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;height:58px;padding:0 var(--m);background:rgba(243,240,232,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+  #lb .lbnav .bk{font-weight:700;font-size:18px;letter-spacing:-.04em;display:flex;align-items:flex-end}
+  #lb .lbnav .bk i{width:6px;height:6px;background:var(--yellow);border-radius:50%;margin-left:2px;margin-bottom:4px;font-style:normal}
+  #lb .close{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 14px;border-radius:2px;transition:.25s}
+  #lb .close:hover{background:var(--ink);color:var(--paper)}
+  .cs{max-width:1000px;margin:0 auto;padding:clamp(40px,8vh,92px) var(--m) 100px}
+  .cs .csm{margin-bottom:18px}
+  .cs h1{font-size:clamp(40px,8vw,104px);font-weight:680;letter-spacing:-.045em;line-height:.92}
+  .cs .sum{font-size:clamp(20px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.25;max-width:24ch;margin-top:24px}
+  .cs .sum .y{background:var(--yellow);padding:0 .06em}
+  .cs .facts{display:flex;flex-wrap:wrap;gap:0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-top:clamp(34px,5vh,54px)}
+  .cs .facts div .k{display:block;color:var(--ink-60)}
+  .cs .facts div .v{font-size:14px;font-weight:600;margin-top:3px;display:block}
+  .cs-sec{margin-top:clamp(44px,7vh,80px);display:grid;grid-template-columns:3fr 7fr;gap:clamp(14px,3vw,40px);align-items:start}
+  .cs-sec h2{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);padding-top:6px}
+  .cs-sec .bd p{font-size:clamp(16px,1.5vw,19px);font-weight:300;line-height:1.7;max-width:60ch}
+  .cs-sec .bd p+p{margin-top:16px}
+  @media(max-width:720px){.cs-sec{grid-template-columns:1fr;gap:10px}}
+  .cs-quote{margin:clamp(44px,7vh,84px) 0;font-size:clamp(26px,4.2vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1.14;max-width:18ch}
+  .cs-quote .y{color:var(--ink);background:var(--yellow);padding:0 .05em;box-decoration-break:clone}
+  .cs-pill{margin-top:clamp(40px,6vh,70px);border-top:1px solid var(--ink)}
+  .cs-pill .p{display:grid;grid-template-columns:.5fr 3fr 6fr;gap:clamp(12px,2vw,28px);align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+  .cs-pill .p .pn{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--red)}
+  .cs-pill .p .ph{font-size:clamp(18px,2vw,24px);font-weight:680;letter-spacing:-.02em}
+  .cs-pill .p .pd{font-size:15px;font-weight:300;line-height:1.6;color:var(--ink-60)}
+  @media(max-width:720px){.cs-pill .p{grid-template-columns:1fr;gap:6px}}
+  .cs figure{margin:clamp(20px,3vh,32px) 0}
+  .cs figure img{width:100%;display:block;background:#1d1b15;border:1px solid var(--line)}
+  .cs .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cs figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60);margin-top:8px}
+  @media(max-width:720px){.cs .two{grid-template-columns:1fr}}
+  .cs .rv2{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
+  .cs .rv2.in{opacity:1;transform:none}
+  .cs-next{margin-top:clamp(50px,8vh,90px);border-top:1px solid var(--ink);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .cs-next .nx{font-size:clamp(22px,3vw,40px);font-weight:680;letter-spacing:-.03em}
+  .cs-next .ct{font-size:14px;font-weight:600;border-bottom:2px solid var(--yellow);padding-bottom:3px}
+
+  .valor .lead2{grid-column:1/8;font-size:clamp(26px,3.4vw,46px);font-weight:680;letter-spacing:-.035em;line-height:1.05}
+  .valor .lead2 .y{background:var(--yellow);padding:0 .06em}
+  .valor .vp{grid-column:1/7;margin-top:22px;font-size:clamp(15px,1.4vw,18px);font-weight:300;line-height:1.6;max-width:46ch}
+  .calc{grid-column:8/13;align-self:start;background:var(--ink);color:var(--paper);padding:clamp(22px,2.4vw,32px);border-radius:4px}
+  .calc h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,232,.6);margin:0 0 18px}
+  .calc label{display:block;font-size:13px;color:rgba(243,240,232,.8);margin:14px 0 6px}
+  .calc .ig{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(243,240,232,.25);padding-bottom:6px}
+  .calc .ig span{font-size:15px;color:rgba(243,240,232,.55)}
+  .calc input{flex:1;background:transparent;border:0;color:var(--paper);font-family:'Sora',sans-serif;font-size:20px;font-weight:600;outline:none;width:100%}
+  .calc input::-webkit-outer-spin-button,.calc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .calc .out{margin-top:24px;border-top:1px solid rgba(243,240,232,.2);padding-top:18px}
+  .calc .out .ol{font-size:12px;color:rgba(243,240,232,.6)}
+  .calc .out .ov{font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.03em;color:var(--yellow);line-height:1.05;margin-top:4px}
+  .calc .out .oy{font-size:13px;color:rgba(243,240,232,.75);margin-top:6px}
+  .valor .anchor{grid-column:1/13;margin-top:clamp(40px,6vh,72px);font-size:clamp(20px,2.2vw,30px);font-weight:680;letter-spacing:-.02em;line-height:1.2;border-top:1px solid var(--line);padding-top:28px}
+  .valor .anchor .y{background:var(--yellow);padding:0 .06em}
+  @media(max-width:860px){.valor .lead2,.valor .vp,.calc{grid-column:1/13}.calc{margin-top:28px}}
+
+  .icp .cols{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin-top:8px}
+  .icp .ic{border-top:2px solid var(--ink)}
+  .icp .ic.no{border-top-color:var(--red)}
+  .icp .ic h4{font-size:clamp(18px,1.8vw,24px);font-weight:680;letter-spacing:-.02em;padding-top:16px}
+  .icp .ic.no h4{color:var(--red)}
+  .icp .ic ul{list-style:none;margin-top:10px}
+  .icp .ic li{font-size:clamp(15px,1.4vw,17px);font-weight:300;line-height:1.45;padding:13px 0 13px 28px;border-bottom:1px solid var(--line);position:relative}
+  .icp .ic li::before{content:"";position:absolute;left:0;top:18px;width:12px;height:12px;border-radius:50%}
+  .icp .ic.yes li::before{background:var(--yellow);box-shadow:0 0 0 1px rgba(21,20,15,.25)}
+  .icp .ic.no li::before{background:none;border:1.5px solid var(--red)}
+  .icp .closing{grid-column:1/13;margin-top:clamp(32px,5vh,56px);font-size:clamp(18px,2vw,26px);font-weight:680;letter-spacing:-.02em;line-height:1.25}
+  .icp .closing .y{background:var(--yellow);padding:0 .06em}
+  @media(max-width:680px){.icp .cols{grid-template-columns:1fr;gap:26px}}
+  .faq .qs{grid-column:1/11}
+  .faq .q{border-bottom:1px solid var(--line)}
+  .faq .q button{width:100%;background:none;border:0;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:clamp(20px,2.4vh,28px) 0;font-family:'Sora',sans-serif;color:var(--ink)}
+  .faq .q .qq{font-size:clamp(17px,1.7vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+  .faq .q .qi{flex:none;font-size:24px;line-height:1;color:var(--red);transition:transform .4s cubic-bezier(.16,1,.3,1);margin-top:2px}
+  .faq .q.open .qi{transform:rotate(45deg)}
+  .faq .q .qa{overflow:hidden;max-height:0;transition:max-height .55s cubic-bezier(.16,1,.3,1)}
+  .faq .q .qa p{font-size:clamp(15px,1.4vw,17px);font-weight:300;line-height:1.6;color:var(--ink);max-width:64ch;padding-bottom:clamp(20px,2.4vh,28px)}
+  .faq .q .qa .y{background:var(--yellow);padding:0 .06em}
+  .faq .fcta{grid-column:1/13;margin-top:clamp(30px,5vh,52px);font-size:clamp(16px,1.5vw,19px);font-weight:300;color:var(--ink-60)}
+  .faq .fcta a{border-bottom:2px solid var(--yellow);font-weight:600;color:var(--ink);padding-bottom:2px}
+  @media(max-width:760px){.faq .qs{grid-column:1/13}}
+
+  .cta .steps{display:flex;gap:clamp(16px,2.4vw,40px);margin:clamp(26px,4vh,44px) 0;flex-wrap:wrap}
+  .cta .steps .st{flex:1;min-width:200px}
+  .cta .steps .st .sn{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--yellow)}
+  .cta .steps .st p{font-size:clamp(14px,1.3vw,16px);font-weight:300;line-height:1.5;color:rgba(243,240,232,.85);margin-top:8px;padding-top:12px;border-top:1px solid rgba(243,240,232,.2)}
+  @media(max-width:680px){.cta .steps{flex-direction:column;gap:18px}}
+
+  .ideias .intro{grid-column:1/9;font-size:clamp(16px,1.5vw,19px);font-weight:300;line-height:1.6;color:var(--ink);max-width:58ch;margin-bottom:clamp(28px,4vh,48px)}
+  .ideias .tds{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.2vw,32px)}
+  .ideias .td{border-top:2px solid var(--ink);padding-top:18px}
+  .ideias .td .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+  .ideias .td h4{font-size:clamp(19px,1.7vw,24px);font-weight:680;letter-spacing:-.025em;line-height:1.14;margin:12px 0 14px}
+  .ideias .td p{font-size:clamp(14px,1.3vw,15.5px);font-weight:300;line-height:1.6;color:var(--ink)}
+  .ideias .td p .y{background:var(--yellow);padding:0 .05em}
+  .ideias .more{grid-column:1/13;margin-top:clamp(28px,4vh,44px);font-size:15px;color:var(--ink-60)}
+  .ideias .more a{border-bottom:2px solid var(--yellow);font-weight:600;color:var(--ink);padding-bottom:2px}
+  @media(max-width:860px){.ideias .tds{grid-template-columns:1fr}.ideias .intro{grid-column:1/13}}
+
+  /* Vozes / Depoimentos */
+  #vozes .runhead .idx{font-family:'Sora',sans-serif;line-height:1}
+  .dep{grid-column:1/13}
+  .depq{font-size:clamp(27px,4.6vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1.12;max-width:20ch}
+  .depq .hl{background-image:linear-gradient(transparent 58%, var(--yellow) 58%);padding:0 .04em}
+  .depc{display:flex;flex-direction:column;gap:3px;margin-top:clamp(26px,5vh,46px)}
+  .depn{font-weight:600;font-size:18px;letter-spacing:-.01em}
+  .depr{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60)}
+
+  /* === Identidade Sumi v2 — monocromático (jun/2026) === */
+  .hero-foot .punch .y,.prob .big mark,.quo blockquote .y,.raiox .rx h3 .y,.cs .sum .y,.cs-quote .y,.valor .lead2 .y,.valor .anchor .y,.icp .closing .y,.faq .q .qa .y{background:none!important;color:var(--acc)!important;font-weight:600;padding:0!important}
+  .inv .runhead .idx em,.mfst .y,.portrait .pq .y,.oferta h2 .y,.oferta .oflabel,.oferta .pill4 .pl .n,.cta h2 .y,.calc .out .ov,.ccard .cv.tc .tcl .y,.col-b .bm i{background:none!important;color:var(--acc2)!important;padding:0!important}
+  .cta .btn{border-bottom-color:var(--acc2)!important}
+  .oferta .ofcta{background:var(--paper)!important;color:var(--ink)!important}
+  .ccard .cv .open2{background:var(--ink)!important;color:var(--paper)!important}
+
+  /* === T1 · contraste de peso nos títulos (jun/2026) === */
+  .lead,.lead .swap .a,.lead .swap .b,section h1,section h2,section h3,.mfst,.prob .big,.portrait .pq,.valor .lead2,.valor .anchor,.icp .closing,.cs .sum,.cs-next .nx,.feat .info h3,.ccard .cv.tc .tcl{font-weight:300!important}
+  .y,.prob .big mark{font-weight:800!important}
+/* Logo Outlier lockup v2 */.omk{display:block;flex:none}.omk .g{fill:currentColor}.omk .o{fill:var(--yellow)}.brand{align-items:center;gap:8px}#lb .lbnav .bk{align-items:center;gap:8px}.brand .wm,#ld .lw .wm,.col-b .bm .wm,#lb .lbnav .bk .wm{display:inline-flex;align-items:flex-end}.brand .omk{width:24px;height:24px}#lb .lbnav .bk .omk{width:22px;height:22px}#ld .lw{flex-direction:column;align-items:center;gap:11px}#ld .lw .omk{width:46px;height:46px}.col-b .bm{display:flex;flex-direction:column;align-items:flex-start;gap:.24em}.col-b .bm .omk{width:clamp(34px,4.4vw,56px);height:auto}.col-b .bm .omk .g{fill:var(--paper)}.col-b .bm .omk .o{fill:var(--acc2)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Isso é 100% remoto. Funciona?","acceptedAnswer":{"@type":"Answer","text":"Funciona e é de propósito. Diagnóstico, estratégia e direção acontecem por chamada e documento. O método não depende de estar na mesma cidade; depende de profundidade, e já atravessou setores que não conversam entre si, de advocacia a relógios de luxo."}},
+{"@type":"Question","name":"Quanto tempo leva?","acceptedAnswer":{"@type":"Answer","text":"Semanas, não meses. Uma marca completa sai do diagnóstico ao guia em poucas semanas. Não é pressa, é foco: o método corta o que não sustenta a marca e vai direto ao que decide."}},
+{"@type":"Question","name":"O que exatamente eu recebo?","acceptedAnswer":{"@type":"Answer","text":"No Posicionamento + Verbal: imersão, diagnóstico, território, a razão de te escolherem e a identidade verbal, reunidos num Documento de Marca, com uma linha de base medida no dia 1 para saber depois que funcionou."}},
+{"@type":"Question","name":"Eu já tenho um logo. Preciso disso?","acceptedAnswer":{"@type":"Answer","text":"Logo é desenho. Posicionamento é decisão. O que faz o cliente te escolher ou pedir desconto não está no logo, está na clareza de quem você é e por que é a escolha óbvia. O que não se vê, vira preço."}},
+{"@type":"Question","name":"Já investi em marketing e não funcionou. Por que isso seria diferente?","acceptedAnswer":{"@type":"Answer","text":"Marketing sem posicionamento é megafone sem mensagem. Você provavelmente atacou o sintoma. Aqui a gente ataca a causa: a diferença invisível que faz você ser comparado em vez de escolhido."}},
+{"@type":"Question","name":"Como vou saber que funcionou?","acceptedAnswer":{"@type":"Answer","text":"A gente mede. Linha de base no dia 1, remedida em 90 dias: preço realizado, desconto médio, clareza de mensagem e inbound. Branding com número, não com achismo."}},
+{"@type":"Question","name":"Você atende o meu setor?","acceptedAnswer":{"@type":"Answer","text":"Meu trabalho não depende do seu setor. Depende do método, e ele já atravessou seis que não se parecem em nada. O seu provavelmente é mais parecido com os outros do que você imagina."}},
+{"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"O Diagnóstico é R$ 3,5k, abatível se você seguir para o posicionamento. O Posicionamento começa em R$ 12k. Mas a pergunta certa não é quanto custa o projeto, é quanto custa continuar sendo comparado."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://fuziy.com.br/#org","name":"Fuziy","alternateName":"Fuziy Studio","url":"https://fuziy.com.br/","image":"https://fuziy.com.br/og.png","logo":"https://fuziy.com.br/favicon-180.png","description":"Consultoria de marca para founders e negócios com ambição que se recusam a ser mais um — escolhidos pela profundidade, não pelo preço.","slogan":"Marca não se desenha. Se pensa fundo.","founder":{"@id":"https://fuziy.com.br/#gabriel"},"address":{"@type":"PostalAddress","addressLocality":"Dourados","addressRegion":"MS","addressCountry":"BR"},"areaServed":"BR","priceRange":"$$$","sameAs":["https://instagram.com/gabrielfuziy","https://www.linkedin.com/in/gabrielfuziy/"]},{"@type":"Person","@id":"https://fuziy.com.br/#gabriel","name":"Gabriel Fuziy","jobTitle":"Consultor de Marca e Fundador","worksFor":{"@id":"https://fuziy.com.br/#org"},"url":"https://fuziy.com.br/","sameAs":["https://www.linkedin.com/in/gabrielfuziy/","https://instagram.com/gabrielfuziy"]},{"@type":"WebSite","@id":"https://fuziy.com.br/#website","url":"https://fuziy.com.br/","name":"Fuziy","inLanguage":"pt-BR","publisher":{"@id":"https://fuziy.com.br/#org"}}]}
+</script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  var GA_ID="G-H5WMVK6JNR";  /* ← cole aqui seu ID do Google Analytics 4 (ex.: G-XXXXXXXXXX) e o tracking liga sozinho */
+  if(GA_ID){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(gs);gtag('js',new Date());gtag('config',GA_ID);}
+</script>
+<script>
+  var CLARITY_ID="x5nt56kw41";  /* Microsoft Clarity ATIVO (projeto Fuziy) */
+  if(CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);}
+</script>
+</head>
+<body>
+
+<div id="ld"><div class="lw"><svg class="omk" viewBox="0 0 120 120" aria-hidden="true"><g class="g"><circle cx="40" cy="40" r="5.5"/><circle cx="60" cy="40" r="5.5"/><circle cx="80" cy="40" r="5.5"/><circle cx="40" cy="60" r="5.5"/><circle cx="60" cy="60" r="5.5"/><circle cx="80" cy="60" r="5.5"/><circle cx="40" cy="80" r="5.5"/><circle cx="60" cy="80" r="5.5"/></g><circle class="o" cx="98" cy="98" r="5.5"/></svg><span class="wm">fuziy<i></i></span></div><div class="lb"></div></div>
+<div id="prog"></div>
+<div id="cur"><span class="cl"></span></div>
+
+<header class="mast">
+  <div class="mast-in">
+    <a href="#top" class="brand" data-cur="topo"><svg class="omk" viewBox="0 0 120 120" aria-hidden="true"><g class="g"><circle cx="40" cy="40" r="5.5"/><circle cx="60" cy="40" r="5.5"/><circle cx="80" cy="40" r="5.5"/><circle cx="40" cy="60" r="5.5"/><circle cx="60" cy="60" r="5.5"/><circle cx="80" cy="60" r="5.5"/><circle cx="40" cy="80" r="5.5"/><circle cx="60" cy="80" r="5.5"/></g><circle class="o" cx="98" cy="98" r="5.5"/></svg><span class="wm">fuziy<i></i></span></a>
+    <nav class="mast-nav">
+      <a href="#metodo">Método</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalho">Trabalho</a><a href="#cultura">Cultura</a><a href="diagnostico.html" class="k">Diagnóstico ↗</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<div class="hero page">
+  <div class="hero-meta">
+    <span class="cap cell">Fuziy™ — Consultoria de marca</span>
+    <span class="cap cell">Estratégia · Para marcas com ambição</span>
+    <span class="cap cell">Índice ↓</span>
+  </div>
+  <h1 class="lead">
+    <span class="reveal"><span>Marca não</span></span>
+    <span class="reveal"><span>se <span class="o">desenha.</span></span></span>
+    <span class="reveal"><span class="swap"><span class="a">Se pensa.</span><span class="b">Se pensa fundo.</span></span></span>
+  </h1>
+  <div class="hero-foot grid">
+    <div class="deck fade">
+      <p class="punch">Você é melhor do que a sua marca <span class="y">deixa parecer.</span></p>
+      <p>Marca para founders e negócios com ambição que se recusam a ser <b>mais um</b> — bons de verdade, mas comparados por preço porque a diferença não está clara. A Fuziy transforma <b>repertório, não credencial,</b> em autoridade: o olhar de fora que enxerga a sua diferença e a torna impossível de ignorar.</p>
+      <a href="https://wa.me/5567999880886?text=Oi%20Gabriel%2C%20vim%20pelo%20site%20da%20Fuziy%20e%20queria%20conversar%20sobre%20a%20minha%20marca." class="herocta" data-cur="falar">Falar com o Gabriel →</a>
+      <span class="herocta-note fade">Conversa sem compromisso — você sai com pelo menos um olhar de fora sobre a sua marca, fechando ou não.</span>
+    </div>
+    <div class="side fade">
+      <span class="cap">Pra founders construindo algo com ambição — e pra quem está cansado de ser comparado por preço.</span>
+      <span class="cap hd" style="display:block;margin-top:12px;opacity:.65">↑ passe o cursor na última linha</span>
+    </div>
+  </div>
+</div>
+
+<section class="inv" id="manifesto">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>00<em>.</em></span><span class="t"><span class="cap">A convicção</span></span></div>
+    <p class="mfst fade">Autoridade não é barulho, nem credencial. <span class="y">É profundidade</span> — e profundidade vem de repertório, não de um <span class="o">selo</span> na parede.</p>
+    <div class="mfoot fade"><span class="cap">O raso grita pra parecer relevante. A substância não precisa.</span><span class="cap">Fuziy™ · Dourados–BR · Atende remoto</span></div>
+  </div>
+</section>
+
+<section id="problema">
+  <div class="page grid prob">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>01</span><span class="t"><span class="cap">O problema</span></span></div>
+    <div class="big fade">Um cliente escolhe entre dois negócios. De fora, <mark>parecem iguais</mark> — mesma estética, mesmas palavras, mesma promessa. Então ele decide pelo preço.</div>
+    <div class="body fade">
+      <p>Só que um dos dois era, de verdade, melhor. Esse perdeu. Não por ser pior — porque a diferença dele era invisível.</p>
+      <p>Competência não falta. Falta uma decisão clara sobre quem você é, pra quem você é a escolha óbvia, e por quê. Sem decisão, não há o que comunicar — e o que não se comunica, se compara por preço.</p>
+      <p>É esse buraco que a Fuziy preenche.</p>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>02</span><span class="t"><span class="cap">O método</span><span class="k">O Olhar de Fora</span></span></div>
+    <div class="steps">
+      <div class="strow fade"><span class="n">01</span><span class="h">Ver<i></i></span><span class="d">Imersão e diagnóstico. Acho o ponto cego — a diferença real que o negócio está perto demais para enxergar.</span></div>
+      <div class="strow fade"><span class="n">02</span><span class="h">Posicionar<i></i></span><span class="d">Defino o território e a razão de te escolherem, traduzidos em identidade verbal. O coração do trabalho.</span></div>
+      <div class="strow fade"><span class="n">03</span><span class="h">Provar<i></i></span><span class="d">Coloco a marca para andar no mundo — visível, aplicada e medida. E, quando há equipe, instalada na operação como cultura: a marca que a sua gente executa todo dia.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>03</span><span class="t"><span class="cap">Sobre</span><span class="k">Quem está por trás</span></span></div>
+    <div class="about">
+      <div class="portrait fade">
+        <span class="cap" style="color:rgba(243,240,232,.55)">O fundador</span>
+        <p class="pq">Quem nunca<br>pertence,<br>enxerga<span class="y">.</span></p>
+        <span class="cap" style="color:rgba(243,240,232,.5)">Gabriel Fuziy · Fuziy™ · Dourados, MS</span>
+      </div>
+      <div class="abtext fade">
+        <p class="lead2">Eu sempre fui o de fora.</p>
+        <p>Cresci entre culturas — Brasil, Estados Unidos, Áustria — e com ascendência japonesa, sem nunca pertencer totalmente a lugar nenhum. Levei tempo para entender que isso não era defeito: quem nunca pertence aprende a enxergar o que quem está dentro não vê.</p>
+        <p>Transformei esse olhar em método. A Fuziy nasce daí — da convicção de que competência de verdade quase sempre passa despercebida, e de que marca é o que torna essa profundidade visível.</p>
+        <p>Não acredito em diploma como prova de valor. Acredito em profundidade. Por isso atendo poucos clientes por vez e mergulho em cada um: estratégia, não decoração; substância, não verniz.</p>
+        <p>Se você é bom no que faz e cansou de ser comparado por preço, a gente vai se entender.</p>
+        <p class="sig">Gabriel Fuziy — fundador da Fuziy · Dourados, MS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>04</span><span class="t"><span class="cap">Serviços</span></span></div>
+    <p class="lead2 fade" style="grid-column:1/13;margin-bottom:18px">Tudo parte de uma decisão — e termina <span class="y">no ar, instalado e medido.</span> Não entrego PDF de gaveta.</p>
+    <div class="cat">
+      <div class="crow fade"><span class="rn">/00</span><span class="nm">Diagnóstico de Marca</span><span class="ds">A entrada. Um raio-x da sua marca + os 3 movimentos prioritários.</span><span class="pr">R$ 3,5k · abatível</span></div>
+      <div class="crow fade"><span class="rn">/01</span><span class="nm">Fundação</span><span class="ds">Posicionamento + verbal: a decisão de quem você é, e a linguagem que a traduz. A base.</span><span class="pr">desde R$ 12k</span></div>
+      <div class="crow fade"><span class="rn">/02</span><span class="nm">Autoridade em 90 Dias <span class="y">★ carro-chefe</span></span><span class="ds">A fundação <b>instalada</b> nos pontos onde a autoridade é julgada — perfil, site, proposta — e <b>medida em 90 dias</b>. Sai da gaveta pro mundo.</span><span class="pr">R$ 16–20k</span></div>
+      <div class="crow fade"><span class="rn">/03</span><span class="nm">Marca Completa</span><span class="ds">Tudo do carro-chefe + a identidade visual: a marca inteira, do território ao pixel.</span><span class="pr">R$ 38–45k</span></div>
+      <div class="crow fade"><span class="rn">/04</span><span class="nm">Naming</span><span class="ds">Cria ou corrige o nome — para marca nova, lançamento ou sociedade.</span><span class="pr">sob escopo</span></div>
+      <div class="crow fade"><span class="rn">/05</span><span class="nm">Autoridade Contínua</span><span class="ds">Recorrência: mantém a marca aplicada e a autoridade subindo — você sai da guerra de preço.</span><span class="pr">mensal</span></div>
+    </div>
+    <p class="anchor fade" style="grid-column:1/13;margin-top:20px">Baseline no dia 1, re-medição em 90 dias. <span class="y">A garantia é o número — não a promessa.</span></p>
+  </div>
+</section>
+
+<section id="valor" class="valor">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>05</span><span class="t"><span class="cap">Valor</span><span class="k">O custo de não resolver</span></span></div>
+    <p class="lead2 fade">Marca não é custo de marketing. É <span class="y">alavanca de margem.</span></p>
+    <p class="vp fade">Quando a sua diferença não está clara, o cliente decide pelo critério mais simples que sobra: o preço. O resultado é desconto pra fechar, margem corroída e cliente errado. O que não se vê, vira preço — e isso tem uma conta.</p>
+    <div class="calc fade">
+      <h4>Quanto você deixa na mesa</h4>
+      <label for="cFat">Seu faturamento por mês</label>
+      <div class="ig"><span>R$</span><input id="cFat" type="number" inputmode="numeric" value="80000" min="0"></div>
+      <label for="cDesc">Desconto médio que você dá pra fechar (%)</label>
+      <div class="ig"><input id="cDesc" type="number" inputmode="numeric" value="15" min="0" max="100"><span>%</span></div>
+      <div class="out"><div class="ol">Margem deixada na mesa por ano</div><div class="ov" id="cOut">R$ 144.000</div><div class="oy" id="cOutM">≈ R$ 12.000 por mês deixados na mesa</div></div>
+    </div>
+    <p class="anchor fade">A pergunta não é quanto custa o projeto. É <span class="y">quanto custa continuar sendo comparado.</span></p>
+  </div>
+</section>
+
+<section id="trabalho">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>06</span><span class="t"><span class="cap">Trabalho selecionado</span><span class="k">Clique para abrir o case</span></span></div>
+
+    <div class="cgrid">
+      <a class="ccard fade" data-case="aceno" data-cur="abrir case ↗"><div class="cv tc"><span class="tcl">Você é sentido <span class="y">antes de ser visto.</span></span><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Aceno</span><span class="cyr">2026</span></div><div class="cse">Perfumaria · Renaming & Estratégia</div></a>
+      <a class="ccard fade" data-case="medeiros" data-cur="abrir case ↗"><div class="cv"><img src="medeiros_9.jpg" alt="Medeiros da Costa" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Medeiros da Costa</span><span class="cyr">2025</span></div><div class="cse">Advocacia · Estratégia & Identidade</div></a>
+      <a class="ccard fade" data-case="correa" data-cur="abrir case ↗"><div class="cv tc"><span class="tcl">Onde outros somem, <span class="y">Corrêa aparece.</span></span><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Escritório Corrêa</span><span class="cyr">2025</span></div><div class="cse">Advocacia · Posicionamento & Verbal</div></a>
+      <a class="ccard fade" data-case="vinis" data-cur="abrir case ↗"><div class="cv tc"><span class="tcl">A escolha certa, <span class="y">toda noite.</span></span><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Vini's Pizzaria</span><span class="cyr">2026</span></div><div class="cse">Alimentação · Marca + Cultura interna</div></a>
+      <a class="ccard fade" data-case="arth" data-cur="abrir case ↗"><div class="cv"><img src="arth_4.jpg" alt="Arth Rabisco" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Arth Rabisco</span><span class="cyr">2024</span></div><div class="cse">Marca criativa · Posicionamento</div></a>
+      <a class="ccard fade" data-case="evoz" data-cur="abrir case ↗"><div class="cv"><img src="evoz_35.jpg" alt="Evóz" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Evóz</span><span class="cyr">2025</span></div><div class="cse">Moda · Rebrand & Identidade</div></a>
+      <a class="ccard fade" data-case="ikigai" data-cur="abrir case ↗"><div class="cv"><img src="ikigai_sushi.jpg" alt="Ikigai" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Ikigai</span><span class="cyr">2024</span></div><div class="cse">Restaurante japonês · ≈30% no faturamento</div></a>
+      <a class="ccard fade" data-case="alonti" data-cur="abrir case ↗"><div class="cv"><img src="alonti_tempo.jpg" alt="Alonti" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Alonti</span><span class="cyr">2024</span></div><div class="cse">Relógios de luxo · Renaming</div></a>
+      <a class="ccard fade" data-case="selfbloom" data-cur="abrir case ↗"><div class="cv"><img src="selfbloom_serum.jpg" alt="SelfBloom" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">SelfBloom</span><span class="cyr">2024</span></div><div class="cse">Estética · Naming & Verbal</div></a>
+      <a class="ccard fade" data-case="bapso" data-cur="abrir case ↗"><div class="cv"><img src="bapso_planos.jpg" alt="Bapso" loading="lazy"><span class="open2">Abrir case ↗</span></div><div class="cm"><span class="cnm">Bapso</span><span class="cyr">2024</span></div><div class="cse">Crédito consignado · Renaming</div></a>
+    </div>
+  </div>
+</section>
+
+<section id="vozes">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>“</span><span class="t"><span class="cap">Vozes</span><span class="k">Quem viveu o processo</span></span></div>
+    <figure class="dep fade">
+      <blockquote class="depq">Amei todo o processo e todo o resultado. Achei que ficou muito lindo — <span class="hl">superou as minhas expectativas.</span></blockquote>
+      <figcaption class="depc"><span class="depn">Hayana</span><span class="depr">Arth Rabisco · Marca criativa</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="oferta" id="cultura">
+  <div class="page grid">
+    <span class="oflabel fade">Oferta em destaque · Cultura de Marca</span>
+    <h2 class="fade">A sua marca não pode <span class="y">depender de você.</span></h2>
+    <p class="lead fade">Posicionamento que não vira comportamento morre na gaveta. Aqui eu pego a sua marca e instalo ela na operação — em como a equipe entra, é avaliada e evolui — pra que a promessa se cumpra toda vez, com ou sem você no balcão. Marca não é o que se promete na fachada; é o que a equipe repete todo dia, sem pensar.</p>
+    <div class="pill4 fade">
+      <div class="pl"><span class="n">Formação</span><p>Só opera quem prova que executa o padrão.</p></div>
+      <div class="pl"><span class="n">Desempenho</span><p>Cada turno é medido — erro, qualidade, fluxo.</p></div>
+      <div class="pl"><span class="n">Níveis</span><p>A equipe evolui por consistência, com critério claro.</p></div>
+      <div class="pl"><span class="n">Recompensa</span><p>Cada nível destrava ganho, prioridade e voz.</p></div>
+    </div>
+    <div class="ofbot fade">
+      <a class="ofproof" data-case="vinis" data-cur="ver o case ↗">Veja o sistema no case do Vini's →</a>
+      <a href="https://wa.me/5567999880886?text=Oi%20Gabriel%2C%20vi%20a%20Cultura%20de%20Marca%20no%20site%20e%20queria%20entender%20como%20funciona%20pra%20minha%20opera%C3%A7%C3%A3o." class="ofcta" data-cur="falar">Quero isso na minha operação →</a>
+    </div>
+    <p class="offoot fade">Pra quando o seu negócio já tem equipe e a marca precisa virar padrão na operação. Começa pelo Diagnóstico.</p>
+  </div>
+</section>
+
+<section id="ideias" class="ideias">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>07</span><span class="t"><span class="cap">Olhar de fora</span><span class="k">Marcas dissecadas</span></span></div>
+    <p class="intro fade">Toda semana eu disseco uma marca grande — de fora. Por que uma vira referência e a outra vira só mais um orçamento. Sem teoria: o olhar de fora aplicado, em público. Alguns dos mais recentes:</p>
+    <div class="tds">
+      <div class="td fade">
+        <span class="tag">Apple · Tecnologia</span>
+        <h4>Nunca vendeu o que tem dentro.</h4>
+        <p>A propaganda da Apple quase nunca fala de processador ou gigabyte — fala de quem você é ao usar. O concorrente lista especificação e cai no leilão de preço; a Apple vende uma decisão de identidade, e por isso cobra o que quer. <span class="y">Especificação se compara; significado se escolhe.</span> A lição pro profissional bom de verdade: a sua competência é a especificação — e especificação sozinha vira commodity. O que te tira da comparação é o significado que você passa a representar.</p>
+      </div>
+      <div class="td fade">
+        <span class="tag">Muji · Varejo japonês</span>
+        <h4>Apagou a própria marca — e ficou inconfundível.</h4>
+        <p>“Mujirushi Ryohin”: sem marca, boa qualidade. Sem logo no produto, sem estampa, sem grito. Num mercado que berra, a Muji sussurra — e o silêncio virou a coisa mais reconhecível dela. <span class="y">Contenção não é falta de posicionamento; é o posicionamento mais difícil de copiar.</span> Pro especialista que confunde ter autoridade com falar alto: às vezes a autoridade está no que você tira, não no que você acrescenta.</p>
+      </div>
+      <div class="td fade">
+        <span class="tag">Volvo · Automóveis</span>
+        <h4>Deu a patente. Ficou com o território.</h4>
+        <p>Num mercado que briga por potência, luxo e preço, a Volvo cravou uma palavra só: segurança. Inventou o cinto de três pontos e, em vez de trancar a patente, entregou de graça pro mundo. Parecia abrir mão de vantagem — na real, selou o território pra sempre: até hoje, “carro seguro” pensa Volvo. <span class="y">Quem tenta ser tudo não é lembrado por nada; quem crava uma palavra vira dono dela.</span> A lição pro profissional bom de verdade: autoridade não é ser “o melhor em tudo” — é escolher o território que ninguém vai conseguir te tirar.</p>
+      </div>
+    </div>
+    <p class="more fade">Disseco uma nova toda semana no <a href="https://www.linkedin.com/in/gabrielfuziy/" target="_blank" rel="noopener" data-cur="abrir ↗">LinkedIn →</a></p>
+  </div>
+</section>
+
+<section id="pra-quem" class="icp">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>08</span><span class="t"><span class="cap">É pra você?</span><span class="k">Recusar o cliente errado é posicionamento</span></span></div>
+    <div class="cols">
+      <div class="ic yes fade">
+        <h4>É pra você se…</h4>
+        <ul>
+          <li>Você é bom de verdade no que faz — e sabe disso.</li>
+          <li>Está cansado de ser comparado por preço ou por título.</li>
+          <li>Está saindo do generalismo, abrindo o próprio consultório ou subindo de patamar.</li>
+          <li>Quer ser escolhido pela profundidade, não pelo desconto.</li>
+          <li>Topa ouvir um diagnóstico honesto — inclusive o que não quer ouvir.</li>
+        </ul>
+      </div>
+      <div class="ic no fade">
+        <h4>Não é pra você se…</h4>
+        <ul>
+          <li>Está começando a carreira agora e ainda busca o primeiro cliente.</li>
+          <li>Quer só um logo bonito, rápido e barato.</li>
+          <li>Acha que marca é enfeite, não estratégia.</li>
+          <li>Quer terceirizar o problema sem se envolver no processo.</li>
+          <li>Procura o menor preço — aqui o preço é posicionamento.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="closing fade">Atendo poucos clientes por vez e mergulho em cada um. Por isso recuso o cliente errado — <span class="y">inclusive pra te respeitar.</span></p>
+  </div>
+</section>
+
+<section id="perguntas" class="faq">
+  <div class="page grid">
+    <div class="runhead" style="grid-column:1/13"><span class="idx" data-px>09</span><span class="t"><span class="cap">Perguntas</span><span class="k">Antes de você perguntar</span></span></div>
+    <div class="qs">
+      <div class="q fade"><button type="button"><span class="qq">Isso é 100% remoto. Funciona?</span><span class="qi">+</span></button><div class="qa"><p>Funciona — e é de propósito. Diagnóstico, estratégia e direção acontecem por chamada e documento. O método não depende de estar na mesma cidade; depende de profundidade — e já atravessou setores que não conversam entre si, de advocacia a relógios de luxo.</p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">Quanto tempo leva?</span><span class="qi">+</span></button><div class="qa"><p>Semanas, não meses. Uma marca completa sai do diagnóstico ao guia em poucas semanas. Não é pressa — é foco: o método corta o que não sustenta a marca e vai direto ao que decide.</p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">O que exatamente eu recebo?</span><span class="qi">+</span></button><div class="qa"><p>No Posicionamento + Verbal: imersão, diagnóstico, território, a razão de te escolherem e a identidade verbal — reunidos num Documento de Marca, com uma linha de base medida no dia 1 pra gente saber, depois, que funcionou.</p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">Eu já tenho um logo. Preciso disso?</span><span class="qi">+</span></button><div class="qa"><p>Logo é desenho. Posicionamento é decisão. O que faz o cliente te escolher (ou pedir desconto) não está no logo — está na clareza de quem você é e por que é a escolha óbvia. <span class="y">O que não se vê, vira preço.</span></p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">Já investi em marketing e não funcionou. Por que isso seria diferente?</span><span class="qi">+</span></button><div class="qa"><p>Marketing sem posicionamento é megafone sem mensagem. Você provavelmente atacou o sintoma. Aqui a gente ataca a causa: a diferença invisível que faz você ser comparado em vez de escolhido.</p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">Como vou saber que funcionou?</span><span class="qi">+</span></button><div class="qa"><p>A gente mede. Linha de base no dia 1, remedida em 90 dias — preço realizado, desconto médio, clareza de mensagem e inbound. Branding com número, não com achismo.</p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">Você atende o meu setor?</span><span class="qi">+</span></button><div class="qa"><p>Meu trabalho não depende do seu setor. Depende do método — e ele já atravessou seis que não se parecem em nada. O seu provavelmente é mais parecido com os outros do que você imagina.</p></div></div>
+      <div class="q fade"><button type="button"><span class="qq">Quanto custa?</span><span class="qi">+</span></button><div class="qa"><p>O Diagnóstico é R$ 3,5k, abatível se você seguir pro posicionamento. O Posicionamento começa em R$ 12k. Mas a pergunta certa não é quanto custa o projeto — <span class="y">é quanto custa continuar sendo comparado.</span></p></div></div>
+    </div>
+    <p class="fcta fade">Ficou outra dúvida? <a href="https://wa.me/5567999880886?text=Oi%20Gabriel%2C%20vim%20pelo%20site%20e%20fiquei%20com%20uma%20d%C3%BAvida." data-cur="falar">A conversa é de graça →</a></p>
+  </div>
+</section>
+
+<section id="raiox" class="raiox">
+  <div class="page grid">
+    <div class="rx fade">
+      <span class="cap">Ainda não quer conversar?</span>
+      <h3>Descubra em 1 minuto se a sua marca é <span class="y">comparada ou escolhida.</span></h3>
+      <p>Responda 3 perguntas rápidas e receba um olhar de fora sobre a sua marca — de graça, sem compromisso. Sem ligar pra ninguém.</p>
+      <button type="button" class="rxbtn" data-tally-open="PdPzbQ" data-tally-layout="modal" data-tally-width="560" data-cur="abrir ↗">Fazer o raio-x da minha marca →</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="page grid">
+    <h2 class="fade">Seu trabalho<br>é bom. <span class="y">Que pareça.</span></h2>
+    <p class="ctasub fade">Começa com uma conversa, sem compromisso — você sai com pelo menos um olhar de fora sobre a sua marca, fechando ou não.</p>
+    <div class="steps fade">
+      <div class="st"><span class="sn">01 · Você chama</span><p>Me manda o seu contexto — quem é, o que faz, onde aperta.</p></div>
+      <div class="st"><span class="sn">02 · A gente conversa</span><p>~30 minutos. Você sai com pelo menos um olhar de fora sobre a sua marca.</p></div>
+      <div class="st"><span class="sn">03 · Você decide</span><p>Se fizer sentido pros dois, seguimos pelo Diagnóstico. Fechando ou não, você sai com clareza.</p></div>
+    </div>
+    <div class="act fade">
+      <a href="https://wa.me/5567999880886?text=Oi%20Gabriel%2C%20vim%20pelo%20site%20da%20Fuziy%20e%20queria%20come%C3%A7ar%20pelo%20Diagn%C3%B3stico." class="btn" data-cur="falar">Começar pelo Diagnóstico →</a>
+      <div class="meta"><span class="cap">Poucos clientes por vez · resposta no WhatsApp</span><br><span class="cap" style="color:var(--paper)">ou ola@fuziy.com.br</span><br><a class="cap" href="diagnostico.html" style="color:var(--paper);text-decoration:underline">ou teste sua marca em 2 minutos ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="page">
+    <div class="col-top">
+      <div class="col-b"><div class="bm"><svg class="omk" viewBox="0 0 120 120" aria-hidden="true"><g class="g"><circle cx="40" cy="40" r="5.5"/><circle cx="60" cy="40" r="5.5"/><circle cx="80" cy="40" r="5.5"/><circle cx="40" cy="60" r="5.5"/><circle cx="60" cy="60" r="5.5"/><circle cx="80" cy="60" r="5.5"/><circle cx="40" cy="80" r="5.5"/><circle cx="60" cy="80" r="5.5"/></g><circle class="o" cx="98" cy="98" r="5.5"/></svg><span class="wm">fuziy<i>.</i></span></div></div>
+      <div class="col-c"><span class="cap">Contato</span><a href="mailto:ola@fuziy.com.br">ola@fuziy.com.br</a><a href="https://wa.me/5567999880886">+55 67 99988-0886</a><a href="https://instagram.com/gabrielfuziy">Instagram · @gabrielfuziy ↗</a><a href="https://www.linkedin.com/in/gabrielfuziy/">LinkedIn · Gabriel Fuziy ↗</a></div>
+      <div class="col-c"><span class="cap">Índice</span><a href="#metodo">Método — O Olhar de Fora</a><a href="#servicos">Serviços</a><a href="#trabalho">Trabalho</a></div>
+    </div>
+    <div class="col-bot"><span class="cap">© 2026 Fuziy™ — Dourados, MS</span><span class="cap">Credencial não é autoridade. Profundidade é.</span></div>
+  </div>
+</footer>
+
+<div id="lb">
+  <div class="lbnav"><a class="bk" data-cur="topo"><svg class="omk" viewBox="0 0 120 120" aria-hidden="true"><g class="g"><circle cx="40" cy="40" r="5.5"/><circle cx="60" cy="40" r="5.5"/><circle cx="80" cy="40" r="5.5"/><circle cx="40" cy="60" r="5.5"/><circle cx="60" cy="60" r="5.5"/><circle cx="80" cy="60" r="5.5"/><circle cx="40" cy="80" r="5.5"/><circle cx="60" cy="80" r="5.5"/></g><circle class="o" cx="98" cy="98" r="5.5"/></svg><span class="wm">fuziy<i></i></span></a><a class="close" id="lbclose" data-cur="fechar">Fechar ✕</a></div>
+  <div class="cs" id="csbody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+  function start(){document.body.classList.add('loaded');setTimeout(()=>{document.body.classList.add('go');document.querySelectorAll('.hero .fade').forEach(el=>el.classList.add('in'))},140)}
+  if(document.readyState!=='loading')start();else document.addEventListener('DOMContentLoaded',start);setTimeout(()=>{if(!document.body.classList.contains('loaded'))start()},1200);
+  document.querySelectorAll('.hero .reveal>*').forEach((el,i)=>el.style.transitionDelay=(.05+i*.11)+'s');
+  document.querySelectorAll('.hero .fade').forEach((el,i)=>el.style.transitionDelay=(.55+i*.1)+'s');
+
+  let lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.085});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})();}
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();lenis?lenis.scrollTo(t,{offset:-40}):t.scrollIntoView({behavior:'smooth'})}}}));
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+  document.querySelectorAll('.fade').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+
+  const prog=document.getElementById('prog'),px=[...document.querySelectorAll('[data-px]')];
+  function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/Math.max(h,1)*100)+'%';const vh=innerHeight;px.forEach(el=>{const r=el.getBoundingClientRect();const p=(r.top+r.height/2-vh/2)/vh;el.style.transform=`translateY(${(-p*24).toFixed(1)}px)`})}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const cur=document.getElementById('cur'),cl=cur.querySelector('.cl');
+  if(fine){
+    let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+    addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+    (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+    window.bindCur=()=>document.querySelectorAll('a,[data-cur],.crow,.strow,.wrow,.feat').forEach(el=>{if(el._cb)return;el._cb=1;el.addEventListener('mouseenter',()=>{cur.classList.add('lg');cl.textContent=el.getAttribute('data-cur')||''});el.addEventListener('mouseleave',()=>{cur.classList.remove('lg');cl.textContent=''})});
+    window.bindCur();
+  }else{cur.style.display='none'}
+
+  /* ===== CASE STUDIES ===== */
+  const I="";
+  const CASES={
+    aceno:{nm:"Aceno",sum:'Você é sentido <span class="y">antes de ser visto.</span>',
+      facts:[["Setor","Perfumaria · Decantes & consultoria olfativa"],["Serviços","Estratégia, Posicionamento & Renaming"],["Ano","2026"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["O mercado de decantes — frações de perfumes importados originais — virou uma prateleira só: todo mundo vende o mesmo frasco, da mesma origem, e disputa o cliente no preço e na variedade. Quando toda oferta cheira igual, a decisão vira desconto.","A marca tinha um ativo raro — a consultoria olfativa do fundador — mas, sem território próprio, era percebida como só mais um revendedor de cheiro caro a preço de fração."]},
+        {t:"sec",h:"O ponto cego",p:["O mercado de perfume <b>indica antes de perguntar</b>: empurra o lançamento, a nota da moda, o clone do importado. A Aceno faz o oposto — começa por uma pergunta que ninguém no nicho faz. Não vende o perfume; vende a consultoria que vem antes dele. O cheiro é consequência da pergunta certa."]},
+        {t:"quote",q:'“O mercado indica antes de perguntar. A Aceno <span class="y">pergunta antes de indicar.</span>”'},
+        {t:"sec",h:"O território",p:["Presença. A Aceno é para quem <b>não deixa a própria presença ao acaso</b> — cuida da roupa, da fala, do comportamento. O cheiro é a camada final, a invisível: o que continua no ambiente depois que você sai. Não é sobre cheirar bem — é sobre ser sentido do seu jeito."]},
+        {t:"quote",q:'“Como você quer <span class="y">ser sentido?</span>”'},
+        {t:"pill",items:[
+          ["01","Descoberta","Antes do perfume, a pessoa. A consultoria entende quem você é e como quer ser percebido."],
+          ["02","Presença","O cheiro como camada final de como você se apresenta — a assinatura que chega antes da palavra."],
+          ["03","Cuidado","Escolher com intenção, não por impulso ou tendência. Perfume como decisão, não como compra."],
+          ["04","Autoridade","Domínio sobre a própria imagem: você decide o rastro que deixa."]
+        ]},
+        {t:"sec",h:"O renaming",p:["O conceito de origem era bonito — um gesto afetivo, “cheiro” como carinho. Mas a palavra não dava para possuir: domínio público, nicho saturado. E marca se constrói sobre o que dá para ter por inteiro.","<b>Xerô → Aceno.</b> Preservamos a alma — afeto e presença — e trocamos a palavra por uma que a marca pode chamar de sua. Aceno: o gesto discreto que sinaliza presença sem precisar de voz. Um perfume é exatamente isso — o aceno que chega antes de você e permanece depois."]},
+        {t:"sec",h:"O que ficou",p:["Uma marca de perfumaria que não disputa preço nem variedade, e sim uma pergunta que nenhum concorrente faz. Território, posicionamento e um nome próprio: a fundação pronta para virar uma marca inteira, do frasco ao discurso."]}
+      ]},
+    medeiros:{nm:"Medeiros da Costa",sum:'Advocacia tratada <span class="y">como empresa.</span>',
+      facts:[["Setor","Advocacia trabalhista · Hub jurídico"],["Serviços","Estratégia & Identidade Visual"],["Ano","2025"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["O Brasil tem o mercado de advocacia mais saturado do mundo — 1,3 milhão de advogados, um para cada 164 habitantes — e a OAB restringe a propaganda. Diferenciar-se é difícil.","Pior: quase todo escritório fala a mesma língua, a do técnico jurídico. O Medeiros da Costa queria o oposto — vencer a fronteira da região, atrair cliente de fora e ser percebido por algo que ninguém no entorno reivindicava."]},
+        {t:"fig",src:"medeiros_9",cap:"Marca e símbolo — a bandeira fincada no topo"},
+        {t:"sec",h:"O território",p:["O Medeiros enxerga o que poucos enxergam: um escritório de advocacia é uma empresa. A marca foi cravada exatamente nesse espaço vazio — expertise não só jurídica, mas de gestão. Para o advogado que domina o direito, mas trava na hora de administrar o próprio negócio.","A promessa, em uma linha: falamos de negócios, estruturamos empresas."]},
+        {t:"quote",q:'“Somos a transformação que o mundo da advocacia precisa — <span class="y">os jogadores necessários para mudar o jogo.</span>”'},
+        {t:"two",a:"medeiros_26",b:"medeiros_23",cap:"Sistema aplicado — papelaria e peças"},
+        {t:"sec",h:"A expressão",p:["O símbolo nasce da ideia de guia da jornada: uma marca corajosa e desbravadora, que crava a bandeira nos territórios que conquista. O sistema é sóbrio e premium — paleta profunda, tipografia firme — para parecer tão sólido quanto a ambição do escritório."]},
+        {t:"fig",src:"medeiros_34",cap:"Tom e atmosfera da marca"},
+        {t:"sec",h:"O resultado",p:["Uma identidade que comunica visão de negócios e autoridade logo de cara — e dá ao Medeiros da Costa o porte para crescer muito além de Dourados."]}
+      ]},
+    correa:{nm:"Escritório Corrêa",sum:'Onde outros somem, <span class="y">Corrêa aparece.</span>',
+      facts:[["Setor","Advocacia do consumidor"],["Serviços","Posicionamento & Identidade Verbal"],["Ano","2025"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["No direito do consumidor, a reclamação mais comum sobre advogados não é “perdi a ação”. É “o advogado sumiu”. A dor não é o resultado — é o silêncio que vem depois.","O verdadeiro concorrente nem é o escritório ao lado: é a inércia. A maioria das pessoas aceita o prejuízo antes mesmo de procurar ajuda. E a demanda só cresce — as queixas a planos de saúde subiram 163% entre 2022 e 2024 — enquanto o serviço continua igual: aceita tudo, entrega pouco, some depois do contrato."]},
+        {t:"quote",q:'“Como ser o escritório em que o cliente <span class="y">nunca precisa se perguntar</span> o que está acontecendo com o próprio caso?”'},
+        {t:"sec",h:"O território",p:["Corrêa ocupa um território que ninguém tinha cravado: a <b>presença contratualizada</b>. Presença não como promessa de marketing — como cláusula de contrato. Especializado nas três frentes onde o consumidor é mais lesado: saúde, banco e escola."]},
+        {t:"pill",items:[
+          ["01","Triagem","Corrêa diz não. Aceita só o que tem fundamento real — o oposto do modelo de volume."],
+          ["02","Diagnóstico Estratégico","Um documento entregue antes da contratação. O cliente entende o que está assinando."],
+          ["03","Protocolo de Presença","Seis compromissos de comunicação dentro do contrato, como obrigação exigível — não cláusula publicitária."],
+          ["04","Protocolo da Derrota","No desfecho difícil, onde quase todo escritório some, Corrêa aparece mais."]
+        ]},
+        {t:"quote",q:'“Aceitamos menos. Explicamos mais. <span class="y">E ficamos até o fim.</span>”'},
+        {t:"sec",h:"A transformação",p:["O cliente entra sem saber se tem caso, o que esperar, ou em quem confiar. Sai com clareza sobre o que aconteceu, por quê, e o que vem a seguir — independente do resultado.","Um posicionamento que, num mercado onde todo advogado tem diploma e promete resultado, sinaliza outra coisa: profundidade."]}
+      ]},
+    vinis:{nm:"Vini's Pizzaria",sum:'A escolha certa, <span class="y">toda noite.</span>',
+      facts:[["Setor","Alimentação · Pizzaria"],["Serviços","Marca completa — Posicionamento, Verbal, Sistema de Cultura & Identidade"],["Ano","2026"],["No núcleo","Sistema interno Entry · Score · Levels · Rise™"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["O mercado de pizzaria é dos mais comoditizados que existem: todo mundo vende calabresa, frango com catupiry e quatro queijos — e disputa o cliente com combo, promoção e desconto. Quando todas as ofertas parecem iguais, a decisão vira preço.","E tem um agravante que promessa de marketing nenhuma resolve sozinha: a promessa só vale se a operação repete o mesmo padrão toda noite — com ou sem o dono na cozinha. Entrega inconsistente, erro operacional e dependência do dono eram as dores reais."]},
+        {t:"sec",h:"O insight",p:["A semana inteira as pessoas decidem — no trabalho, em casa, com dinheiro, com filhos. Quando chega a noite, ninguém quer pensar mais. Quer alívio: de escolher, de comparar, de errar.","A Vini's não disputa quem quer experimentar algo novo. Ela ocupa o momento de quem só quer acertar."]},
+        {t:"quote",q:'“Não queremos ser só mais uma opção. Queremos ser a sua <span class="y">escolha certa. Toda noite.</span>”'},
+        {t:"sec",h:"O território",p:["O mercado vive dividido entre dois extremos: ou vem rápido, ou vem muito bom — quase ninguém entrega os dois. A Vini's crava esse espaço vazio: <b>qualidade consistente</b>. Não a mais rápida, nem a mais gourmet — a que funciona sempre. Isso a tira da guerra de preço e a coloca na rotina."]},
+        {t:"fig",src:"vinis_46",cap:"A promessa, em uma linha — o que toda a operação existe para manter."},
+        {t:"sec",h:"O coração do projeto — o sistema de cultura interna",p:["“Escolha certa, toda noite” é uma promessa de consistência. E consistência não nasce de slogan: nasce de cultura. Por isso o trabalho não parou na marca — desceu até o balcão e virou um sistema operacional próprio: <b>Entry · Score · Levels · Rise™</b>.","<b>Entry</b> — só entra na operação quem prova que executa o padrão: aprende, pratica, passa num teste prático e recebe o <i>pin de aprovado</i>. <b>Score</b> — ao fim de cada turno a operação recebe uma nota (On, Fix ou Off). <b>Levels</b> — cada pessoa ocupa um nível pela consistência (Base, Core, Solid, One). <b>Rise</b> — cada nível muda o que ela ganha: valor por turno, prioridade na escala, voz nas decisões.","Quem sustenta o padrão vira um <b>Keeper</b>. O efeito é uma equipe que entrega a mesma pizza toda noite — e uma marca que existe por dentro, não só na fachada."]},
+        {t:"fig",src:"vinis_sistema",cap:"O sistema de cultura interna: Entry · Score · Levels · Rise™."},
+        {t:"two",a:"vinis_levels",b:"vinis_keepers",cap:"Níveis por consistência (Base → One) e os Keepers — quem garante o padrão todo dia."},
+        {t:"quote",q:'“Level não se pede. <span class="y">Se conquista.</span>”'},
+        {t:"sec",h:"A expressão",p:["A linguagem faz o trabalho da promessa: frases curtas, diretas, sem adjetivo vazio. “Quem tem fome tem agora. Pede e resolve.” “Pediu certo. Aproveita.” Direta, firme, baseada em padrão e responsável — cada ponto de contato repete a mesma ideia: escolher a Vini's é não precisar pensar."]},
+        {t:"two",a:"vinis_53",b:"vinis_62",cap:"O posicionamento expresso para fora — mídia e identidade visual."},
+        {t:"sec",h:"O que ficou",p:["Uma marca com papel claro na rotina do cliente — e, por baixo dela, um sistema de cultura interna que existe para manter esse papel de pé, noite após noite, à medida que o negócio cresce.","O projeto é recente: a prova será a consistência ao longo do tempo. O que já está entregue é a estrutura que torna essa consistência possível — posicionamento, linguagem, identidade e o sistema que faz a equipe repetir o padrão sem depender do dono."]}
+      ]},
+    arth:{nm:"Arth Rabisco",sum:'Arte é <span class="y">sentida</span>, não interpretada.',
+      facts:[["Setor","Marca criativa · Arte em madeira reutilizada"],["Serviços","Posicionamento & Identidade"],["Ano","2024"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["Uma marca de arte — peças pintadas em madeira reutilizada — precisava traduzir sustentabilidade e emoção sem virar mais uma loja de decoração genérica."]},
+        {t:"fig",src:"arth_4",cap:"Direção de marca"},
+        {t:"sec",h:"O território",p:["Posicionar a arte como experiência sentida, não interpretada — para uma clientela que canaliza emoção em arte e valoriza lembrança e presença. O reaproveitamento entra como valor, não como desculpa."]},
+        {t:"two",a:"arth_8",b:"arth_17",cap:"Aplicações e atmosfera"},
+        {t:"quote",q:'“Fazemos das lembranças uma oportunidade de <span class="y">experienciar o presente.</span>”'},
+        {t:"sec",h:"A expressão",p:["Identidade orgânica e quente: material, fotografia e ilustração que carregam o feito à mão. Acabamento refinado, do mesmo nível das peças."]},
+        {t:"two",a:"arth_20",b:"arth_11",cap:"Sistema visual"},
+        {t:"sec",h:"O resultado",p:["Uma marca que parece o que vende: refinada, afetiva e única na região."]}
+      ]},
+    evoz:{nm:"Evóz",sum:'Estilo pessoal a serviço da <span class="y">imagem profissional.</span>',
+      facts:[["Setor","Moda"],["Serviços","Rebrand · Identidade Visual"],["Ano","2025"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["A marca anterior (Michereff) era percebida como cara e precisava renascer: acessível e moderna, sem perder sofisticação — e sem afastar o público pela percepção antiga."]},
+        {t:"fig",src:"evoz_18",cap:"Marca e monograma"},
+        {t:"sec",h:"O território",p:["Moda casual como ferramenta de imagem profissional. A promessa: alinhar a expressão pessoal à capacidade profissional de cada um — vestir quem quer ser percebido como moderno e competente."]},
+        {t:"two",a:"evoz_26",b:"evoz_34",cap:"Aplicação e direção de imagem"},
+        {t:"sec",h:"A expressão",p:["Um sistema editorial e contemporâneo: monograma, tipografia e paleta que dão à Evóz cara de marca — não de loja."]},
+        {t:"fig",src:"evoz_35",cap:"Aplicação"},
+        {t:"sec",h:"O resultado",p:["Uma identidade de moda madura, que reposiciona o negócio sem apagar o que ele já tinha de bom."]}
+      ]},
+    ikigai:{nm:"Ikigai",sum:'O respiro de quem <span class="y">vive sob pressão.</span>',
+      facts:[["Setor","Alimentação · Restaurante japonês"],["Serviços","Estratégia & Posicionamento de Marca"],["Ano","2024"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["Dourados tem sushi de sobra — e o Ikigai estava preso no meio: bom de verdade, mas percebido como “fácil de acesso”, quase barato. A marca não comunicava nem a qualidade real nem a história dos fundadores, e por isso não sustentava preço nem facilitava a expansão.","Próximo, sim; barato, não era pra ser."]},
+        {t:"sec",h:"O ponto cego",p:["No mercado, todo mundo briga por “o melhor sabor”. O Ikigai tinha algo que ninguém na região reivindicava: não vende sushi, vende <b>o respiro</b>. O cliente — médico, advogado, engenheiro — não quer mais um lugar para impressionar. Quer um lugar onde possa se desarmar do status e simplesmente aproveitar o momento com quem importa."]},
+        {t:"fig",src:"ikigai_sushi",cap:"O sabor nasce nos bastidores — repetição, método e detalhe."},
+        {t:"sec",h:"O território",p:["“O maestro das lembranças.” O Ikigai compõe os momentos que ficam — e preenche a lacuna exata da região: nem caro-e-exclusivo, nem barato-e-duvidoso. Comer bem, pagar preço justo e poder ser você mesmo."]},
+        {t:"quote",q:'“Aqui, ninguém depende de hierarquia ou status para viver — <span class="y">nem que seja por um curto tempo.</span>”'},
+        {t:"two",a:"ikigai_delivery",b:"ikigai_pack",cap:"A marca no mundo — da entrega aos pontos de contato."},
+        {t:"sec",h:"A expressão",p:["Uma marca extrovertida, calorosa e artística (Explorador + Amante), que comunica proximidade sem virar “barata”. Identidade verbal e visual que humanizam o negócio e contam a história de Fábio e Koiti — o gestor e o cozinheiro, amigos de infância que largaram empregos estáveis para construir o próprio."]},
+        {t:"fig",src:"ikigai_voo",cap:"“Pratos que libertam o seu voo” — o símbolo e a promessa."},
+        {t:"sec",h:"O que ficou",p:["Uma marca alinhada por dentro e por fora: percepção interna e externa coerentes, pronta para padronizar e crescer sem perder o calor que a tornou única."]},
+        {t:"sec",h:"O resultado",p:["Desde a nova marca, o Ikigai relata um crescimento de <span class=\"y\">cerca de 30% no faturamento</span> — número reportado pelo próprio dono, aproximado e sem cravar. A marca foi uma das alavancas: o que mudou foi parar de competir por preço e passar a ser escolhido pelo que o lugar representa."]},
+        {t:"quote",q:'“Cresceu bastante — <span class="y">uns 30% em questão de faturamento.</span>” — Fábio, sócio do Ikigai.'}
+      ]},
+    alonti:{nm:"Alonti",sum:'O tempo conta a <span class="y">sua história.</span>',
+      facts:[["Setor","Varejo de luxo · Relógios"],["Serviços","Renaming + Posicionamento & Identidade"],["Ano","2024"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["A marca — então <b>Zeithaus</b> — revendia relógios de luxo de entrada, mas sem identidade própria: competia por preço, com margem espremida e cliente de baixa consciência de mercado. Sem marca, o produto não tinha valor agregado e a negociação virava leilão."]},
+        {t:"sec",h:"O ponto cego",p:["O mercado de luxo vende o produto: a marca, o status do objeto. O Alonti faz o oposto — vende <b>a história de quem compra</b>. O relógio é a peça que traduz a trajetória pessoal e profissional do cliente; o foco sai do produto e vai para o indivíduo."]},
+        {t:"fig",src:"alonti_simbolo",cap:"Marca e símbolo — o sistema de uma marca de autoridade."},
+        {t:"sec",h:"O território",p:["O herói da própria jornada. Para o homem que está ingressando na relojoaria de luxo e busca autoafirmação, o Alonti é o guia que o leva ao protagonismo — dando acesso a um mundo antes fechado e alinhando a peça à personalidade dele. Tempo como eixo: é igual para todos; o que importa é o que você faz com ele."]},
+        {t:"quote",q:'“Existimos para guiar cada um até a posição de <span class="y">protagonista da própria história.</span>”'},
+        {t:"sec",h:"O renaming",p:["Zeithaus → <b>Alonti</b>. Um nome que dá à marca identidade e autoridade próprias — para deixar de competir por preço e passar a ser escolhida pelo valor, como referência em luxo de entrada acessível. Sistema completo: nome, posicionamento, identidade verbal e visual."]},
+        {t:"two",a:"alonti_tempo",b:"alonti_caixa",cap:"O território expresso nos pontos de contato — campanha e produto."},
+        {t:"sec",h:"O que ficou",p:["Uma marca com território claro e um sistema visual à altura do mercado que ela quer ocupar — pronta para vender pela história, não pelo desconto."]}
+      ]},
+    selfbloom:{nm:"SelfBloom",sum:'A perfeição dói. <span class="y">A harmonia cura.</span>',
+      facts:[["Setor","Estética · Harmonização facial"],["Serviços","Naming + Posicionamento & Identidade Verbal"],["Ano","2024"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["No mercado de harmonização, quase tudo fala a língua da perfeição, do exagero e da comparação. A Dra. Karina queria o oposto — e precisava de um nome e uma voz que traduzissem isso sem soar genérico."]},
+        {t:"sec",h:"O ponto cego",p:["A cliente não quer ficar perfeita. Quer voltar a se reconhecer. É a mulher — mãe, empreendedora — que deu conta de tudo e, no caminho, se esqueceu de si. A dor não é estética; é a autoestima escorregando pelos dedos no espelho."]},
+        {t:"fig",src:"selfbloom_serum",cap:"Harmonização livre de comparações irreais e exageros."},
+        {t:"sec",h:"O território",p:["Harmonia, não perfeição. “Natural mesmo é viver em paz com nossas nuances e cuidar delas.” O trabalho não é apagar imperfeições — é devolver à mulher a confiança de lidar com elas."]},
+        {t:"quote",q:'“Você merece se amar pelo que é, <span class="y">não pelo que faz.</span>”'},
+        {t:"two",a:"selfbloom_pessoa",b:"selfbloom_produtos",cap:"Os produtos prontos — o sistema visual aplicado."},
+        {t:"sec",h:"O nome e a voz",p:["<b>SelfBloom</b> — florescer de si. A identidade verbal carrega a tese em uma linha (“A perfeição dói, a harmonia cura”) e fala direto com a cliente, sem o tom genérico do mercado: priorize quem faz tudo acontecer, você."]},
+        {t:"fig",src:"selfbloom_logo",cap:"Florescer de uma nova maneira."},
+        {t:"sec",h:"O que ficou",p:["Uma marca de estética com voz própria e um território que ninguém no nicho ocupava — o da harmonia contra a perfeição — pronta para atrair a cliente certa pela mensagem, não pelo antes-e-depois."]}
+      ]},
+    bapso:{nm:"Bapso",sum:'Vire a página. <span class="y">Do seu jeito.</span>',
+      facts:[["Setor","Serviços financeiros · Crédito consignado"],["Serviços","Renaming + Posicionamento & Identidade"],["Ano","2024"]],
+      blocks:[
+        {t:"sec",h:"O desafio",p:["Crédito consignado é um mercado gigante e frio — disputado no grito, com linguagem genérica, marcas que perseguem meme e cliente tratado como número. A empresa (então “Gustavo & Renata”, o nome dos donos) tinha relação humana de verdade com o cliente, mas não conseguia provar isso nos pontos de contato — e, sem marca, não passava a credibilidade que merecia."]},
+        {t:"sec",h:"O ponto cego",p:["O cliente da consignado — funcionário público, aposentado — costuma chegar fragilizado, muitas vezes em situação apertada e com baixa familiaridade digital. Ele não quer mais um banco que fala difícil. Quer ser <b>enxergado como pessoa</b>, ouvido, e ter alguém que mostre o caminho. Esse era o espaço vazio: a humanidade num setor que esqueceu dela."]},
+        {t:"fig",src:"bapso_planos",cap:"“Seus planos não ficam no papel” — planejamento que vira ação."},
+        {t:"sec",h:"O território",p:["A Bapso não vende empréstimo: vende a <b>virada de página</b>. É a parceira resolutiva que tira o cliente da preocupação com o passado e o coloca em ação rumo ao que ele quer. Herói com cuidado — “todos são capazes de chegar onde querem, desde que façam por onde”."]},
+        {t:"quote",q:'“Somos instigadores da ação — <span class="y">planejadores resolutos.</span>”'},
+        {t:"two",a:"bapso_roberto",b:"bapso_paula",cap:"A marca conta a transformação de gente real — não o produto."},
+        {t:"sec",h:"O renaming e a expressão",p:["Gustavo & Renata → <b>Bapso</b>: o nome dos donos vira marca com identidade própria. Acessível, porém expressiva — um símbolo orgânico e colorido (o “espírito”) e um sistema vivo que dão à marca cara de gente, não de banco."]},
+        {t:"fig",src:"bapso_simbolo",cap:"O símbolo — o espírito da marca."},
+        {t:"sec",h:"O que ficou",p:["Uma marca de crédito que parece o oposto do clichê do setor: quente, próxima e resolutiva — pronta para provar credibilidade e proximidade em cada ponto de contato, do digital ao atendimento."]}
+      ]}
+  };
+  const ORDER=["aceno","medeiros","correa","vinis","arth","evoz","ikigai","alonti","selfbloom","bapso"];
+  const csbody=document.getElementById('csbody'),lb=document.getElementById('lb');
+  function render(key){
+    const c=CASES[key];if(!c)return'';
+    let h=`<div class="csm cap">Case ${String(ORDER.indexOf(key)+1).padStart(2,'0')} — Fuziy™</div>`;
+    h+=`<h1>${c.nm}</h1><div class="sum">${c.sum}</div>`;
+    h+=`<div class="facts">`+c.facts.map(f=>`<div><span class="k cap">${f[0]}</span><span class="v">${f[1]}</span></div>`).join('')+`</div>`;
+    c.blocks.forEach(b=>{
+      if(b.t==='sec')h+=`<div class="cs-sec rv2"><h2>${b.h}</h2><div class="bd">${b.p.map(x=>`<p>${x}</p>`).join('')}</div></div>`;
+      else if(b.t==='quote')h+=`<div class="cs-quote rv2">${b.q}</div>`;
+      else if(b.t==='fig')h+=`<figure class="rv2"><img src="${I}${b.src}.jpg" alt="${c.nm}" loading="lazy"><figcaption>${b.cap}</figcaption></figure>`;
+      else if(b.t==='two')h+=`<figure class="rv2"><div class="two"><img src="${I}${b.a}.jpg" alt="${c.nm}" loading="lazy"><img src="${I}${b.b}.jpg" alt="${c.nm}" loading="lazy"></div><figcaption>${b.cap}</figcaption></figure>`;
+      else if(b.t==='pill'){h+=`<div class="cs-pill rv2">`+b.items.map(p=>`<div class="p"><span class="pn">${p[0]}</span><span class="ph">${p[1]}</span><span class="pd">${p[2]}</span></div>`).join('')+`</div>`}
+    });
+    const ni=ORDER[(ORDER.indexOf(key)+1)%ORDER.length];
+    h+=`<div class="cs-next"><div><span class="cap">Próximo case</span><div class="nx">${CASES[ni].nm}</div></div><a class="ct" data-next="${ni}" data-cur="abrir ↗">Ver →</a></div>`;
+    return h;
+  }
+  function openCase(key){
+    csbody.innerHTML=render(key);
+    lb.classList.add('on');document.body.classList.add('lock');lb.scrollTop=0;lenis&&lenis.stop();
+    window.bindCur&&window.bindCur();
+    const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{root:lb,threshold:.08});
+    csbody.querySelectorAll('.rv2').forEach((el,i)=>{if(i<2)el.classList.add('in');else rio.observe(el)});
+    csbody.querySelectorAll('[data-next]').forEach(a=>a.addEventListener('click',()=>{openCase(a.getAttribute('data-next'))}));
+  }
+  function closeCase(){lb.classList.remove('on');document.body.classList.remove('lock');lenis&&lenis.start()}
+  document.querySelectorAll('[data-case]').forEach(el=>el.addEventListener('click',()=>openCase(el.getAttribute('data-case'))));
+  document.getElementById('lbclose').addEventListener('click',closeCase);
+  document.querySelector('#lb .bk').addEventListener('click',closeCase);
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
+</script>
+<script>
+(function(){
+  var f=document.getElementById('cFat'),d=document.getElementById('cDesc'),o=document.getElementById('cOut'),om=document.getElementById('cOutM');
+  if(!f)return;
+  function brl(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR');}
+  function calc(){var fat=Math.max(0,parseFloat(f.value)||0),desc=Math.min(100,Math.max(0,parseFloat(d.value)||0));var mes=fat*desc/100;o.textContent=brl(mes*12);om.textContent='\u2248 '+brl(mes)+' por mês deixados na mesa';}
+  f.addEventListener('input',calc);d.addEventListener('input',calc);calc();
+})();
+</script>
+<script>
+document.querySelectorAll('.faq .q button').forEach(function(b){b.addEventListener('cli

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico rápido de marca — Fuziy</title>
+<meta name="description" content="Quanto da sua competência o mercado consegue ver? Teste de 2 minutos. Você sai com uma leitura de fora sobre a sua marca — e os 3 movimentos prioritários.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15140F;--paper:#F3F0E8;--acc:#4A4438;--red:#B23A2B;--line:rgba(21,20,15,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Sora',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:880px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* topbar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.top a{color:var(--ink);text-decoration:none}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo sup{font-size:9px;font-weight:500}
+.back{font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:.7}
+.back:hover{opacity:1}
+
+/* intro */
+.intro{padding:clamp(48px,9vh,96px) 0 clamp(36px,6vh,64px)}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+.intro h1{font-size:clamp(30px,5.6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.06;max-width:18ch}
+.intro h1 em{font-style:normal;color:var(--red)}
+.intro p.sub{margin-top:22px;font-size:clamp(15px,1.6vw,18px);max-width:52ch;font-weight:300}
+.intro p.sub b{font-weight:600}
+.meta{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:.75}
+.start{margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:none;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;padding:16px 28px;cursor:pointer;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn .ar{font-family:'IBM Plex Mono',monospace}
+
+/* quiz */
+.quiz{display:none;padding:clamp(40px,7vh,72px) 0 90px}
+.quiz.on{display:block}
+.bar{height:3px;background:var(--line);margin-bottom:34px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0;transition:width .3s ease}
+.qn{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--acc);margin-bottom:14px}
+.qt{font-size:clamp(21px,3.2vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.18;max-width:26ch;min-height:2.4em}
+.opts{margin-top:30px;display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;background:transparent;border:1px solid var(--line);padding:16px 18px;font-family:'Sora',sans-serif;font-size:15px;line-height:1.45;color:var(--ink);cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--ink)}
+.opt.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt .k{font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:.6;padding-top:2px}
+.nav{margin-top:28px;display:flex;justify-content:space-between;align-items:center}
+.ghost{background:none;border:none;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);opacity:.55;cursor:pointer}
+.ghost:hover{opacity:1}
+.ghost[disabled]{opacity:.2;cursor:default}
+
+/* result */
+.res{display:none;padding:clamp(44px,8vh,80px) 0 100px}
+.res.on{display:block}
+.score-line{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.score{font-size:clamp(54px,9vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.score small{font-size:.38em;font-weight:500;opacity:.5}
+.tier{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--ink)}
+.tier.alert{background:var(--red);border-color:var(--red);color:var(--paper)}
+.res h2{margin-top:30px;font-size:clamp(24px,4vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.12;max-width:24ch}
+.reading{margin-top:18px;font-size:clamp(15px,1.6vw,17.5px);font-weight:300;max-width:58ch}
+.reading b{font-weight:600}
+
+.axes{margin-top:44px;border-top:1px solid var(--line)}
+.axes h3,.moves h3,.next h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);padding:22px 0 18px}
+.axis{display:grid;grid-template-columns:170px 1fr 40px;gap:14px;align-items:center;padding:9px 0;font-size:14px}
+.axis .tr{height:6px;background:var(--line);position:relative}
+.axis .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.axis .tr i.low{background:var(--red)}
+.axis .vn{font-family:'IBM Plex Mono',monospace;font-size:12px;text-align:right;opacity:.7}
+
+.moves{margin-top:40px;border-top:1px solid var(--line)}
+.move{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;max-width:62ch}
+.move .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--red);font-weight:500;min-width:28px}
+
+.next{margin-top:44px;background:var(--ink);color:var(--paper);padding:clamp(26px,4vw,42px)}
+.next h3{color:rgba(243,240,232,.6);padding-top:0}
+.next .of{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.next p{margin-top:12px;font-size:15px;font-weight:300;max-width:54ch;color:rgba(243,240,232,.85)}
+.next .pr{margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(243,240,232,.65)}
+.next .btn{margin-top:24px;background:var(--paper);color:var(--ink)}
+.next .note{margin-top:14px;font-size:12.5px;color:rgba(243,240,232,.55)}
+.redo{margin-top:26px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--ink)}
+
+@media(max-width:640px){
+  .axis{grid-template-columns:1fr;gap:6px}
+  .axis .tr{order:2}
+  .axis .vn{display:none}
+  .qt{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="index.html">FUZIY<sup>™</sup></a>
+    <a class="back" href="index.html">← voltar ao site</a>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro wrap" id="intro">
+  <div class="kicker">Diagnóstico rápido · 2 minutos · 10 perguntas</div>
+  <h1>Quanto da sua competência o mercado <em>consegue ver?</em></h1>
+  <p class="sub">Você é melhor do que a sua marca deixa parecer — ou está sendo comparado por preço sem saber. Responda 10 perguntas e saia com <b>uma leitura de fora</b> sobre a sua marca: o seu ponto cego mais provável e os 3 movimentos prioritários.</p>
+  <div class="meta">
+    <span>/ sem cadastro</span>
+    <span>/ resultado na hora</span>
+    <span>/ mesmos eixos do scorecard Fuziy</span>
+  </div>
+  <div class="start">
+    <button class="btn" onclick="startQuiz()">Começar o teste <span class="ar">→</span></button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz wrap" id="quiz">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="qn" id="qn">PERGUNTA 01 / 10</div>
+  <div class="qt" id="qt"></div>
+  <div class="opts" id="opts"></div>
+  <div class="nav">
+    <button class="ghost" id="prev" onclick="prevQ()" disabled>← anterior</button>
+    <span class="ghost" style="cursor:default" id="hint">selecione uma opção</span>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="res wrap" id="res">
+  <div class="kicker">Sua leitura de fora</div>
+  <div class="score-line">
+    <div class="score"><span id="scoreN">0</span><small>/30</small></div>
+    <div class="tier" id="tierTag">—</div>
+  </div>
+  <h2 id="resTitle"></h2>
+  <p class="reading" id="resReading"></p>
+
+  <div class="axes">
+    <h3>Onde a sua marca perde força</h3>
+    <div id="axesBox"></div>
+  </div>
+
+  <div class="moves">
+    <h3>Os 3 movimentos prioritários</h3>
+    <div id="movesBox"></div>
+  </div>
+
+  <div class="next">
+    <h3>O próximo passo certo pro seu momento</h3>
+    <div class="of" id="ofName"></div>
+    <p id="ofDesc"></p>
+    <div class="pr" id="ofPrice"></div>
+    <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Quero o olhar de fora <span class="ar">→</span></a>
+    <div class="note">Abre uma conversa no WhatsApp já com o seu resultado. Sem compromisso — você sai com valor mesmo que a gente não feche.</div>
+  </div>
+
+  <div class="redo">
+    <button class="ghost" onclick="location.reload()">↺ refazer o teste</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>FUZIY™ — Consultoria de Marca</span>
+    <a href="index.html">fuziy.com.br</a>
+  </footer>
+</div>
+
+<script>
+/* ===== 10 perguntas · 5 eixos (2 por eixo) · 0–3 pontos por resposta ===== */
+const QS = [
+ {axis:0, t:"Alguém abre o seu perfil ou site e fica 5 segundos. O que essa pessoa entende?",
+  o:["O que eu faço, pra quem, e por que eu — em uma olhada","O que eu faço, mas não por que me escolher","Que sou competente, mas teria que fuçar pra entender","Sinceramente? Não sei o que ela entenderia"],
+  p:[3,2,1,0]},
+ {axis:2, t:"Quando você manda uma proposta, o que costuma decidir o jogo?",
+  o:["A razão de escolha é clara — preço raramente é objeção","Ganho boa parte, mas sempre tem queda de braço no valor","Quase sempre acabo comparado com mais barato","Perco no preço com frequência — mesmo sendo melhor"],
+  p:[3,2,1,0]},
+ {axis:2, t:"Pra fechar um cliente, quanto desconto você dá?",
+  o:["Praticamente nenhum — meu preço é meu preço","Até 10%, em casos pontuais","Entre 10% e 25%, com frequência","Mais de 25% — ou parcelo até caber"],
+  p:[3,2,1,0]},
+ {axis:3, t:"De onde vêm os seus clientes hoje?",
+  o:["Chegam até mim — conteúdo, reputação, indicação qualificada","Indicação, mas nem sempre do perfil que eu quero","Corro atrás: prospecção, parcerias, esforço ativo","Instável — tem mês bom e mês de pânico"],
+  p:[3,2,1,0]},
+ {axis:0, t:"A sua bio (ou apresentação) responde \"por que você\" — ou só \"o que você faz\"?",
+  o:["Responde por que eu, em uma frase","Diz o que eu faço bem dito, mas falta o porquê","É uma credencial: cargo, registro, anos de carreira","Está desatualizada ou genérica"],
+  p:[3,2,1,0]},
+ {axis:1, t:"Termine a frase: \"Me escolhem em vez do concorrente porque...\"",
+  o:["Tenho uma resposta específica, que só serve pra mim","Tenho uma resposta, mas serve pra qualquer bom profissional","Falo de qualidade, atenção, dedicação — o de sempre","Nunca formulei isso de verdade"],
+  p:[3,2,1,0]},
+ {axis:4, t:"O seu conteúdo (posts, perfil, site) segue o quê?",
+  o:["Uma tese — tudo orbita o mesmo ângulo, há um fio","Temas do meu campo, mas sem um fio claro","O calendário: datas, notícias, institucional","Posto quando dá — ou não posto"],
+  p:[3,2,1,0]},
+ {axis:3, t:"Você tem prova de resultado que dá pra mostrar — caso, número, antes/depois?",
+  o:["Tenho casos documentados com resultado e história","Tenho depoimentos soltos, elogios, prints","Tenho portfólio do trabalho, mas sem o resultado dele","Está tudo na minha cabeça e na dos clientes"],
+  p:[3,2,1,0]},
+ {axis:1, t:"O cliente que chega é o cliente que você quer?",
+  o:["Sim — chega certo, entendendo meu valor","Misto: alguns certos, vários fora do perfil","Chega muito curioso, pedinte de orçamento, caçador de preço","Atendo quem aparece — não dá pra escolher"],
+  p:[3,2,1,0]},
+ {axis:4, t:"Se você sumir por 30 dias, a sua marca continua trabalhando por você?",
+  o:["Sim — conteúdo, reputação e casos seguem vendendo","Em parte — algo fica de pé, mas perde força","Não — sem mim presente, o fluxo seca","Minha marca É eu estar presente o tempo todo"],
+  p:[3,2,1,0]}
+];
+
+const AXES = ["Clareza de mensagem","Diferenciação","Poder de preço","Prova & demanda","Consistência"];
+
+/* ===== resultados por faixa ===== */
+const TIERS = [
+ {min:0, max:11, tag:"MARCA INVISÍVEL", alert:true,
+  title:"A sua competência está refém da comparação.",
+  reading:"Pelo que você respondeu, o mercado não tem como saber o que você sabe. Anos de profundidade sendo decididos em cinco minutos de comparação de preço — não porque você é igual aos outros, mas porque <b>parece</b> igual. A boa notícia: isso não é um problema de competência. É um problema de marca. E marca se resolve com método.",
+  of:"Conversa inicial + Diagnóstico de Marca",
+  ofDesc:"Começa com uma conversa sem compromisso. Se fizer sentido, o Diagnóstico vira um raio-x da sua marca: o ponto cego nomeado, a leitura de como você é percebido contra os concorrentes e os 3 movimentos prioritários — antes de investir em qualquer coisa.",
+  ofPrice:"Conversa grátis · Diagnóstico R$ 3.500 (crédito 100% abatível no projeto)",
+  wa:"o resultado foi MARCA INVISÍVEL"},
+ {min:12, max:18, tag:"MARCA GENÉRICA", alert:true,
+  title:"Você aparece. Mas não se diferencia.",
+  reading:"Existe presença, existe esforço — mas falta o que tira você da planilha de comparação: uma tese, um território, uma razão de escolha que só serve pra você. Quando tudo parece igual, a decisão vira preço. O seu próximo salto não é postar mais nem prospectar mais: é <b>posicionar</b>.",
+  of:"Diagnóstico de Marca → Posicionamento",
+  ofDesc:"O Diagnóstico nomeia o seu ponto cego e mapeia como você é percebido. Dele, o caminho natural é o Posicionamento: território, razão de escolha e identidade verbal — a fundação que transforma percepção em preço.",
+  ofPrice:"Diagnóstico R$ 3.500 (abatível) · Posicionamento desde R$ 12k",
+  wa:"o resultado foi MARCA GENÉRICA"},
+ {min:19, max:24, tag:"MARCA EM CONSTRUÇÃO", alert:false,
+  title:"Tem sinal. Falta sistema.",
+  reading:"Você já entendeu o jogo: há clareza em formação, alguma prova, demanda começando a girar. O risco agora é o platô — uma marca que promete mas não consolida, porque o posicionamento ainda não virou comportamento consistente em todos os pontos onde você é julgado. É o momento exato de aplicar e medir.",
+  of:"Posicionamento + Ativação 90 dias",
+  ofDesc:"A fundação completa (território, razão de escolha, identidade verbal) aplicada nos pontos onde a sua autoridade é julgada — perfil, site, proposta — com acompanhamento quinzenal e scorecard re-medido em 90 dias. Não é um deck pra gaveta: é mudança aplicada e provada.",
+  ofPrice:"R$ 16k – 20k · ~4 meses · a venda mais recomendada da esteira",
+  wa:"o resultado foi MARCA EM CONSTRUÇÃO"},
+ {min:25, max:30, tag:"MARCA COM TRAÇÃO", alert:false,
+  title:"A fundação existe. Agora é compor.",
+  reading:"Posicionamento razoavelmente claro, prova circulando, demanda chegando — você está na frente da maioria. O próximo ganho não está em consertar: está em <b>compor</b>. Consistência que não dependa de você presente, preço subindo com prova, e a marca instalada na operação — não só na comunicação.",
+  of:"Acompanhamento mensal · ou Cultura de Marca",
+  ofDesc:"Ativação contínua aplicando o posicionamento (conteúdo, social, scorecard trimestral) pra marca trabalhar sem você empurrar. E se o seu negócio já tem equipe: Cultura de Marca — a promessa instalada em como o time entra, é avaliado e evolui.",
+  ofPrice:"Acompanhamento R$ 3,5k–6k/mês · Cultura de Marca sob escopo",
+  wa:"o resultado foi MARCA COM TRAÇÃO"}
+];
+
+/* ===== movimentos prioritários por eixo fraco ===== */
+const MOVES = [
+ "Reescreva a bio pra responder “por que você” em uma frase — credencial é permissão de jogo, não razão de escolha.",
+ "Formule a sua razão de escolha: o ângulo específico que só serve pra você. Se a frase servir pro seu concorrente, ela não está pronta.",
+ "Pare de negociar desconto e comece a comunicar consequência: o que o cliente deixa de perder contratando você. Preço se defende com diferença, não com justificativa.",
+ "Documente um caso com história e número (antes → depois). Uma prova bem contada vale mais que cem posts institucionais.",
+ "Defina uma tese e faça todo conteúdo orbitar ela. Fio > frequência: melhor 1 ângulo repetido com profundidade que 30 posts de calendário."
+];
+
+let cur = 0;
+const ans = new Array(QS.length).fill(null);
+
+function startQuiz(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('quiz').classList.add('on');
+  render();
+  window.scrollTo({top:0});
+}
+
+function render(){
+  const q = QS[cur];
+  document.getElementById('qn').textContent = 'PERGUNTA ' + String(cur+1).padStart(2,'0') + ' / 10';
+  document.getElementById('qt').textContent = q.t;
+  document.getElementById('prog').style.width = (cur/QS.length*100) + '%';
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((txt,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (ans[cur]===i ? ' sel' : '');
+    b.innerHTML = '<span class="k">'+letters[i]+'</span><span>'+txt+'</span>';
+    b.onclick = ()=>{ ans[cur]=i; setTimeout(()=>{ nextQ(); },180); };
+    box.appendChild(b);
+  });
+  document.getElementById('prev').disabled = (cur===0);
+}
+
+function nextQ(){
+  if(ans[cur]===null) return;
+  if(cur < QS.length-1){ cur++; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else finish();
+}
+function prevQ(){ if(cur>0){ cur--; render(); } }
+
+function finish(){
+  /* total + por eixo */
+  let total = 0;
+  const axScore = [0,0,0,0,0], axMax=[0,0,0,0,0];
+  QS.forEach((q,i)=>{
+    const pts = q.p[ans[i]];
+    total += pts;
+    axScore[q.axis]+=pts; axMax[q.axis]+=3;
+  });
+
+  const tier = TIERS.find(t=> total>=t.min && total<=t.max);
+
+  document.getElementById('quiz').classList.remove('on');
+  document.getElementById('res').classList.add('on');
+  document.getElementById('scoreN').textContent = total;
+  const tag = document.getElementById('tierTag');
+  tag.textContent = tier.tag;
+  if(tier.alert) tag.classList.add('alert');
+  document.getElementById('resTitle').textContent = tier.title;
+  document.getElementById('resReading').innerHTML = tier.reading;
+
+  /* eixos ordenados do mais fraco pro mais forte */
+  const order = [0,1,2,3,4].sort((a,b)=>(axScore[a]/axMax[a])-(axScore[b]/axMax[b]));
+  const ax = document.getElementById('axesBox');
+  ax.innerHTML='';
+  order.forEach(i=>{
+    const pct = Math.round(axScore[i]/axMax[i]*100);
+    const low = pct < 50 ? ' low' : '';
+    ax.innerHTML += '<div class="axis"><span>'+AXES[i]+'</span><span class="tr"><i class="'+(pct<50?'low':'')+'" style="width:'+Math.max(pct,4)+'%"></i></span><span class="vn">'+axScore[i]+'/'+axMax[i]+'</span></div>';
+  });
+
+  /* 3 movimentos: dos 3 eixos mais fracos */
+  const mv = document.getElementById('movesBox');
+  mv.innerHTML='';
+  order.slice(0,3).forEach((i,k)=>{
+    mv.innerHTML += '<div class="move"><span class="n">/0'+(k+1)+'</span><span>'+MOVES[i]+'</span></div>';
+  });
+
+  /* oferta + CTA */
+  document.getElementById('ofName').textContent = tier.of;
+  document.getElementById('ofDesc').textContent = tier.ofDesc;
+  document.getElementById('ofPrice').textContent = tier.ofPrice;
+
+  const weakest = AXES[order[0]];
+  const msg = 'Oi Gabriel, fiz o diagnóstico no site da Fuziy. Fiz '+total+'/30 — '+tier.wa+', e meu ponto mais fraco foi '+weakest+'. Quero o olhar de fora sobre a minha marca.';
+  document.getElementById('waBtn').href = 'https://wa.me/5567999880886?text=' + encodeURIComponent(msg);
+
+  document.getElementById('prog').style.width='100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  /* analytics hook (se o site tiver gtag) */
+  try{ if(typeof gtag==='function') gtag('event','diagnostico_concluido',{score:total,tier:tier.tag}); }catch(e){}
+}
+</script>
+</body>
+</html>
